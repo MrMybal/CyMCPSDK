@@ -1,4 +1,5 @@
 #pragma once
+#include "../insight_session.hpp"
 #include "commands.hpp"
 #include "demo_provider.hpp"
 #include "exercise.hpp"

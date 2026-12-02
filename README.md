@@ -120,6 +120,11 @@ cmake --build build --config Release --parallel 4
 cmake --install build --config Release --prefix install
 ```
 
+Optional [CyInsightLib profiling (French guide)](Docs/Debugging.md) is enabled with
+`-DCYMCP_ENABLE_INSIGHT=ON` or the `insight` preset. The Windows build script accepts
+`-Insight`; set `CYMCP_TRACE_FILE` to capture the SDK and application in one `.cytrace`.
+The default build neither fetches nor links a profiling runtime.
+
 For the Windows chat example, place CyUI beside the SDK or pass its real path:
 
 ```powershell

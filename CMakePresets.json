@@ -8,6 +8,12 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     },
     {
+      "name": "insight",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/insight",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CYMCP_ENABLE_INSIGHT": "ON" }
+    },
+    {
       "name": "core-only",
       "inherits": "release",
       "binaryDir": "${sourceDir}/build/core-only",
@@ -20,10 +26,12 @@
   ],
   "buildPresets": [
     { "name": "release", "configurePreset": "release" },
+    { "name": "insight", "configurePreset": "insight" },
     { "name": "core-only", "configurePreset": "core-only" }
   ],
   "testPresets": [
     { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "insight", "configurePreset": "insight", "output": { "outputOnFailure": true } },
     { "name": "core-only", "configurePreset": "core-only", "output": { "outputOnFailure": true } }
   ]
 }

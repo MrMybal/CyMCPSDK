@@ -1,5 +1,6 @@
 #include <cymcp/changes.hpp>
 #include <cymcp/core.hpp>
+#include <cymcp/insight.hpp>
 #include <cymcp/performance.hpp>
 #include <cymcp/resources.hpp>
 #ifdef CONSUMER_HAS_MCP_HTTP
@@ -8,7 +9,19 @@
 #ifdef CONSUMER_HAS_AI
 #include <cymcp/ai.hpp>
 #endif
+#if CYMCP_INSIGHT_ENABLED
+#include <CyInsightLib/CyInsight.hpp>
+#endif
 int main() {
+#if CYMCP_INSIGHT_ENABLED
+    cyi::Session insight;
+    cyi::Config trace_config;
+    trace_config.background_thread = false;
+    std::string trace_error;
+    if (!insight.Start(trace_config, trace_error))
+        return 5;
+#endif
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.InstalledConsumer");
 #ifdef CONSUMER_HAS_AI
     auto provider = std::make_shared<cymcp::HttpChatProvider>(cymcp::HttpChatOptions{});
     cymcp::Conversation conversation(provider, "selected-model");
@@ -43,10 +56,17 @@ int main() {
     bool inventory_available = false;
     (void)cymcp::windows_mcp_listeners(inventory_available);
 #endif
-    return operations->describe().empty() && gateway.tools()->describe().size() == 5 &&
-                   gateway.tools()
-                       ->invoke("cy_tools_search", cymcp::Json::object())["tools"]
-                       .empty()
-               ? 0
-               : 1;
+    const bool success = operations->describe().empty() && gateway.tools()->describe().size() == 5 &&
+                         gateway.tools()
+                             ->invoke("cy_tools_search", cymcp::Json::object())["tools"]
+                             .empty();
+#if CYMCP_INSIGHT_ENABLED
+    insight.Pump();
+    bool sdk_scope = false;
+    for (const auto& scope : insight.Read().latest_scopes)
+        sdk_scope |= scope.name == "CyMCP.Core/Registry::invoke";
+    if (!sdk_scope)
+        return 6;
+#endif
+    return success ? 0 : 1;
 }

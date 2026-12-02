@@ -74,6 +74,12 @@ Reports exclude message text, secrets and exact session IDs. Plans, captures and
 optional histories can contain private messages. See Docs/ChatUI.md in the source.
 Non-secret configuration examples are included in configs/.
 
+Optional CyInsightLib captures (instrumented builds only): set CYMCP_TRACE_FILE
+to a writable UTF-8 path ending in .cytrace before launching Chat Lab. Close the
+application normally to finalize the capture, then open it in CyInsights.
+Keep the included CyInsightLib.dll and licenses/CyInsightLib-MIT.txt together
+with the Windows application. See Docs/Debugging.md in the SDK source for builds.
+
 Windows prerequisites: Windows 10/11 x64, Microsoft Visual C++ 2015-2022 x64 runtime,
 and a DX11-capable graphics stack. WARP software rendering is used as fallback.
 Linux prerequisites: a graphical X11 or Wayland session, libcurl with TLS and

@@ -3,7 +3,9 @@ param(
     [string]$BuildDirectory = (Join-Path $PSScriptRoot '../build-chat-native'),
     [string]$PortableDirectory = (Join-Path $PSScriptRoot '../out/ChatLab-windows-x64'),
     [switch]$Run,
-    [string]$CurlRoot = ''
+    [string]$CurlRoot = '',
+    [switch]$Insight,
+    [string]$CyInsightSource = ''
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -28,6 +30,11 @@ function Invoke-Native([string]$Program, [string[]]$NativeArguments) {
 }
 $configureArguments = @('-S', $projectRoot, '-B', $buildRoot, '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=Release',
     "-DCMAKE_MAKE_PROGRAM=$ninja", '-DCYMCP_BUILD_CHAT_APP=ON', "-DCYMCP_CYUI_SOURCE_DIR=$cyuiRoot")
+$insightMode = if ($Insight) { 'ON' } else { 'OFF' }
+$configureArguments += "-DCYMCP_ENABLE_INSIGHT=$insightMode"
+if ($CyInsightSource) {
+    $configureArguments += "-DFETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB=$((Resolve-Path -LiteralPath $CyInsightSource).Path)"
+}
 if ($CurlRoot) { $configureArguments += "-DCURL_ROOT=$((Resolve-Path -LiteralPath $CurlRoot).Path)" }
 Invoke-Native $cmake $configureArguments
 # Some localized MSVC installations emit UTF-8 while CMake decodes the include
@@ -65,6 +72,12 @@ $installRoot = Join-Path $buildRoot 'install'
 Invoke-Native $cmake @('--install', $buildRoot, '--config', 'Release', '--prefix', $installRoot)
 New-Item -ItemType Directory -Path $portableRoot -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $installRoot 'bin/cymcp_chat_app.exe') -Destination $portableRoot -Force
+$insightDll = Join-Path $portableRoot 'CyInsightLib.dll'
+if ($Insight) {
+    Copy-Item -LiteralPath (Join-Path $installRoot 'bin/CyInsightLib.dll') -Destination $insightDll -Force
+} elseif (Test-Path -LiteralPath $insightDll) {
+    Remove-Item -LiteralPath $insightDll -Force
+}
 Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE'), (Join-Path $projectRoot 'THIRD_PARTY_NOTICES.md'),
     (Join-Path $projectRoot 'examples/chat_app/README.txt') -Destination $portableRoot -Force
 Copy-Item -LiteralPath (Join-Path $installRoot 'share/CyMCPSDK/licenses') -Destination $portableRoot -Recurse -Force

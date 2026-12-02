@@ -1,4 +1,5 @@
 #include <csignal>
+#include "insight_session.hpp"
 #include <cymcp/mcp.hpp>
 #include <fstream>
 #include <iostream>
@@ -9,6 +10,9 @@ void stop(int) {
 }
 } // namespace
 int main(int argc, char** argv) {
+    cymcp_example::InsightSession insight;
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.Example/Main");
+    CYMCP_INSIGHT_SCOPE("CyMCP.Example/Main");
     using namespace cymcp;
     Registry operations(Policy::allow_all());
     operations.add(

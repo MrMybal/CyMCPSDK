@@ -122,6 +122,11 @@ cmake --build build --config Release --parallel 4
 cmake --install build --config Release --prefix install
 ```
 
+Le [profilage CyInsightLib](Docs/Debugging.md) s'active avec `-DCYMCP_ENABLE_INSIGHT=ON`
+ou le preset `insight`. Le script Windows accepte `-Insight` ; définir
+`CYMCP_TRACE_FILE` pour capturer le SDK et l'application dans un fichier `.cytrace`.
+Le mode par défaut ne télécharge et ne lie aucun runtime de profilage.
+
 Pour l'exemple Windows, placer CyUI à côté du SDK ou passer son véritable emplacement :
 
 ```powershell

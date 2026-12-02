@@ -268,6 +268,9 @@ void receive_files(HWND window, HDROP drop) {
 }
 } // namespace
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
+    cymcp_example::InsightSession insight;
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.ChatLab/Main");
+    CYMCP_INSIGHT_SCOPE("CyMCP.ChatLab/Main");
     bool smoke = false, hidden = false, test_ready = false;
     std::filesystem::path capture, config, exercise_path, report_path, log_file;
     std::string theme = "mid-grey", language = "en";
@@ -403,7 +406,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
         bool done = false, sent = false;
         int settled_frames = 0;
         auto started = Clock::now();
+        std::uint64_t insight_frame = 0;
         while (!done) {
+            cymcp_example::InsightFrame trace_frame(insight_frame++);
             const auto frame_started = Clock::now();
             MSG message;
             while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {

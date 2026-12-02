@@ -1,15 +1,22 @@
 #include <cstdlib>
+#include "insight_session.hpp"
 #include <cymcp/ai.hpp>
 #include <fstream>
 #include <iostream>
 using namespace cymcp;
 #ifdef _WIN32
 int wmain(int argc, wchar_t** argv) {
+    cymcp_example::InsightSession insight;
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.Chat/Main");
+    CYMCP_INSIGHT_SCOPE("CyMCP.Chat/Main");
     std::vector<std::string> args;
     for (int n = 1; n < argc; ++n)
         args.push_back(path_utf8(std::filesystem::path(argv[n])));
 #else
 int main(int argc, char** argv) {
+    cymcp_example::InsightSession insight;
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.Chat/Main");
+    CYMCP_INSIGHT_SCOPE("CyMCP.Chat/Main");
     std::vector<std::string> args(argv + 1, argv + argc);
 #endif
     try {

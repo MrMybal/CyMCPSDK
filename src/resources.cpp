@@ -3,6 +3,7 @@
 #include <cctype>
 #include <charconv>
 #include <cymcp/changes.hpp>
+#include <cymcp/insight.hpp>
 #include <cymcp/performance.hpp>
 #include <cymcp/resources.hpp>
 #include <fstream>
@@ -346,6 +347,7 @@ Json ResourceRegistry::list(std::size_t offset, std::size_t limit) const {
     return {{"resources", result}, {"total", p.public_resources.size()}, {"revision", p.revision}};
 }
 Json ResourceRegistry::read(const std::string& uri, const CallContext& context) const {
+    CYMCP_INSIGHT_SCOPE("CyMCP.Core/ResourceRegistry::read");
     context.cancellation.check();
     auto& p = *impl_;
     if (!p.policy.allows(context, "resources.read", {{"uri", uri}}))
@@ -453,6 +455,7 @@ Json ResourceRegistry::store_json(const Json& value, const CallContext& context)
 Json ResourceRegistry::store_stream(
     const std::function<void(std::ostream&, const CallContext&)>& producer, std::string mime_type,
     const CallContext& context, bool binary) {
+    CYMCP_INSIGHT_SCOPE("CyMCP.Core/ResourceRegistry::store_stream");
     context.cancellation.check();
     auto& p = *impl_;
     if (!producer || mime_type.empty() || mime_type.size() > 256)
@@ -536,6 +539,7 @@ std::size_t ResourceRegistry::stored_bytes() const {
 
 Json ResourceRegistry::grep(std::string text, bool ignore_case, std::string cursor,
                             const CallContext& context) {
+    CYMCP_INSIGHT_SCOPE("CyMCP.Core/ResourceRegistry::grep");
     context.cancellation.check();
     auto& p = *impl_;
     if (text.empty() || text.size() > 4096)

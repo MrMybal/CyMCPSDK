@@ -1,5 +1,8 @@
 # Intégration
 
+Pour instrumenter le SDK, vos bibliothèques et l'application dans une session
+CyInsightLib commune, voir le [guide de débogage et profilage](Debugging.md).
+
 ## Une opération, plusieurs accès
 
 ```cpp

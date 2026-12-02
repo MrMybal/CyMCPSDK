@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cymcp/http.hpp>
+#include <cymcp/insight.hpp>
 #include <curl/curl.h>
 #include <limits>
 #include "http_stream.hpp"
@@ -90,6 +91,7 @@ void validate_request(const HttpRequest& r) {
 } // namespace
 HttpResponse HttpClient::perform(const HttpRequest& request, const Cancellation& input,
                                  ChunkSink sink) const {
+    CYMCP_INSIGHT_SCOPE("CyMCP.Http/HttpClient::perform");
     validate_request(request);
     auto url = parse_url(request.url);
     Cancellation cancel = input;

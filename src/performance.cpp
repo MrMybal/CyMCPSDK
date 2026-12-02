@@ -1,9 +1,13 @@
 #include <algorithm>
 #include <array>
+#include <cymcp/insight.hpp>
 #include <cymcp/performance.hpp>
 #include <sstream>
 namespace cymcp {
 namespace {
+CYMCP_INSIGHT_VALUE_DEFINE(insight_elapsed, "CyMCP.Performance.Elapsed", "ms", Double);
+CYMCP_INSIGHT_VALUE_DEFINE(insight_input, "CyMCP.Performance.Input", "bytes", UInt64);
+CYMCP_INSIGHT_VALUE_DEFINE(insight_output, "CyMCP.Performance.Output", "bytes", UInt64);
 class CountBuffer : public std::streambuf {
   public:
     std::size_t count = 0;
@@ -94,6 +98,9 @@ PerformanceMonitor::PerformanceMonitor(PerformanceOptions o)
     : impl_(std::make_unique<Impl>(std::move(o))) {}
 PerformanceMonitor::~PerformanceMonitor() = default;
 void PerformanceMonitor::observe(PerformanceRecord r) noexcept {
+    CYMCP_INSIGHT_VALUE_SET(insight_elapsed, r.elapsed_ms);
+    CYMCP_INSIGHT_VALUE_SET(insight_input, r.input_bytes);
+    CYMCP_INSIGHT_VALUE_SET(insight_output, r.output_bytes);
     try {
         r.stage = label(std::move(r.stage));
         r.name = label(std::move(r.name));

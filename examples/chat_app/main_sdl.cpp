@@ -112,6 +112,9 @@ bool capture_png(SDL_Renderer* renderer, const std::filesystem::path& path) {
 #include "application.hpp"
 
 int main(int argc, char** argv) {
+    cymcp_example::InsightSession insight;
+    CYMCP_INSIGHT_THREAD_NAME("CyMCP.ChatLab/Main");
+    CYMCP_INSIGHT_SCOPE("CyMCP.ChatLab/Main");
     bool smoke = false, hidden = false, test_ready = false;
     std::filesystem::path capture, config, exercise_path, report_path, log_file;
     std::string theme = "mid-grey", language = "en";
@@ -221,7 +224,9 @@ int main(int argc, char** argv) {
         const bool interactive = !smoke && capture.empty() && !hidden && !exercise;
         auto last_rendered = started;
         auto active_until = started + std::chrono::milliseconds(500);
+        std::uint64_t insight_frame = 0;
         while (!done) {
+            cymcp_example::InsightFrame trace_frame(insight_frame++);
             const auto frame_started = Clock::now();
             if (interactive) {
                 SDL_PumpEvents();
