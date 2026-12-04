@@ -4,7 +4,7 @@ title: Licences et composants
 description: Comprendre la licence MIT du SDK et les conditions des composants optionnels.
 section: Aide
 order: 31
-sourceRevision: 4
+sourceRevision: 5
 previous: troubleshooting#help
 next:
 ---
@@ -23,6 +23,7 @@ Conserver copyright et autorisation dans les copies redistribuées. `LICENSE` et
 | cpp-httplib 0.66.0 | MIT | Serveur HTTP local et transports de test |
 | PicoSHA2 | MIT | Vérification des artefacts |
 | libcurl de l'hôte | Licence curl et conditions TLS de l'hôte | HTTP(S) Windows/Linux/macOS |
+| CyInsightLib 0.1.1 | MIT | Traces optionnelles du SDK et de l'application avec un runtime partagé |
 | CyUI, Dear ImGui, MD4C | MIT | Rendu du tchat natif optionnel |
 | SDL3 | zlib | Exemple Linux en fenêtre uniquement |
 | stb image/image_write | Option MIT | Décodage des images et captures PNG de l’exemple Linux |

@@ -1,4 +1,4 @@
-CyMCPSDK Chat Lab 0.7.5 - Windows / Linux
+CyMCPSDK Chat Lab 0.7.6 - Windows / Linux
 
 Windows: launch cymcp_chat_app.exe. Linux: launch ./cymcp_chat_app.
 Choose English or French under Appearance.

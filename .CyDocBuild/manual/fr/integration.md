@@ -4,7 +4,7 @@ title: Intégrer la bibliothèque C++
 description: Lier uniquement les modules nécessaires et déporter les fournisseurs hors du thread UI.
 section: Développer avec le SDK
 order: 20
-sourceRevision: 5
+sourceRevision: 6
 previous:
 next: operations#registry
 ---
@@ -54,6 +54,41 @@ target_link_libraries(my_app PRIVATE CyMCP::Core CyMCP::MCP CyMCP::AI)
 Autre possibilité : `add_subdirectory(external/CyMCPSDK)`. Désactiver les modules inutiles
 avec `CYMCP_BUILD_HTTP`, `CYMCP_BUILD_PLATFORM`, `CYMCP_BUILD_MCP`, `CYMCP_BUILD_AI` et
 `CYMCP_BUILD_LOCAL` ; CMake vérifie leurs dépendances. `core-only` compile le cœur des opérations.
+
+## Tracer le SDK et l'application {#tracing}
+
+Activer `CYMCP_ENABLE_INSIGHT=ON`, ou utiliser le preset CMake `insight`, pour
+instrumenter le SDK et les exemples avec le runtime partagé CyInsightLib 0.1.1.
+Les traces sont désactivées par défaut ; ce mode ne demande ni runtime de
+profilage ni téléchargement. Le script Windows accepte `-Insight`. L'exemple
+Windows publié inclut la DLL de profilage et sa notice MIT.
+
+Définir un chemin de sortie UTF-8 accessible en écriture avant de lancer un exemple instrumenté :
+
+```powershell
+$env:CYMCP_TRACE_FILE = "$PWD/chat-lab.cytrace"
+./cymcp_chat_app.exe
+Remove-Item Env:CYMCP_TRACE_FILE
+```
+
+Fermer Chat Lab normalement pour finaliser la capture, puis ouvrir le `.cytrace`
+dans CyInsights. Les captures contiennent des noms de portées statiques, leurs
+positions source, des métriques numériques, l'activité des workers et les frames
+de Chat Lab. L'instrumentation SDK exclut prompts, identifiants, arguments et
+résultats des opérations. Un échec de capture n'empêche pas le travail de
+l'application. Sans `CYMCP_TRACE_FILE`, les exemples n'ouvrent aucune capture.
+
+Pour votre application, lier `CyMCP::Insight` aux modules SDK choisis. Utiliser
+`<cymcp/insight.hpp>` et `CYMCP_INSIGHT_SCOPE("Application/Work")` dans le code.
+L'application possède une seule `cyi::Session` ; ses bibliothèques émettent
+seulement l'instrumentation. Fermer les portées et attendre les producteurs avant
+d'arrêter la session. Recompiler tous les composants avec des en-têtes compatibles
+et le même runtime partagé.
+
+Utiliser `FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB` pour des sources locales explicites,
+ou fournir un paquet CyInsightLib 0.1.1 partagé dans `CMAKE_PREFIX_PATH`. Le guide
+source `Docs/Debugging.md` décrit la compilation hors ligne, la durée de vie des
+captures et l'intégration dans l'hôte.
 
 ## Créer une conversation {#providers}
 

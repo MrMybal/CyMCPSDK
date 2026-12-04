@@ -22,15 +22,23 @@ ctest --preset insight
 Le preset active les traces dans une compilation `RelWithDebInfo`. L'option est
 indépendante de Debug/Release et s'applique à toutes les configurations. CMake
 réutilise une cible `CyInsightLib::CyInsightLib` fournie par l'hôte ou un package
-`find_package(CyInsightLib 0.1.0 CONFIG)`. Sinon, FetchContent récupère la révision
-`fc67532b4e4d4a848820e537b594ccb003ef3895`, indiquée par le guide d'intégration.
+`find_package(CyInsightLib 0.1.1 CONFIG)`. Sinon, FetchContent récupère la révision
+publiée `bc844721f2c1be0d037cc506be4f7d0d921329a4` de CyInsightLib 0.1.1.
 Le runtime partagé évite les sessions séparées dans les DLL/plugins.
 
-Pour compiler hors ligne avec une copie locale :
+Pour compiler hors ligne avec une copie locale, y compris ses changements non
+publiés, utiliser la surcharge standard de FetchContent. Une copie explicitement
+fournie est prioritaire sur les packages installés (la cible commune d'un projet
+parent conserve sa priorité) et fonctionne même avec `CYMCP_INSIGHT_FETCH=OFF` :
 
 ```powershell
-cmake --preset insight -DFETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB=D:/deps/CyInsightLib
+cmake --preset insight -DFETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB=D:/deps/CyInsightLib -DCYMCP_INSIGHT_FETCH=OFF
 ```
+
+Ce chemin peut être enregistré dans un preset personnel de
+`CMakeUserPresets.json`, ignoré par Git. Il n'est pas nécessaire de modifier la
+révision GitHub figée pour essayer une mise à jour locale. Reconstruire tous les
+composants et déployer ensemble les nouveaux exécutables et leur DLL commune.
 
 Pour utiliser exclusivement un package installé, ajouter
 `-DCYMCP_INSIGHT_FETCH=OFF -DCMAKE_PREFIX_PATH=D:/deps/cyinsightlib`.

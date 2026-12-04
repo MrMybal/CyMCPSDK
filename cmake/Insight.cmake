@@ -10,17 +10,24 @@ target_include_directories(cymcp_insight INTERFACE
 target_compile_definitions(cymcp_insight INTERFACE CYMCP_INSIGHT_ENABLED=$<BOOL:${CYMCP_ENABLE_INSIGHT}>)
 
 if(CYMCP_ENABLE_INSIGHT)
-  if(NOT TARGET CyInsightLib::CyInsightLib)
-    find_package(CyInsightLib 0.1.0 CONFIG QUIET)
+  # An explicit local checkout must win over an older installed package. The
+  # standard FetchContent override also permits offline builds with FETCH=OFF.
+  set(cymcp_insight_local_source "${FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB}")
+  if(NOT TARGET CyInsightLib::CyInsightLib AND cymcp_insight_local_source AND
+      NOT EXISTS "${cymcp_insight_local_source}/CMakeLists.txt")
+    message(FATAL_ERROR "FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB must name a CyInsightLib source checkout.")
+  endif()
+  if(NOT TARGET CyInsightLib::CyInsightLib AND NOT cymcp_insight_local_source)
+    find_package(CyInsightLib 0.1.1 CONFIG QUIET)
   endif()
   if(NOT TARGET CyInsightLib::CyInsightLib)
-    if(NOT CYMCP_INSIGHT_FETCH)
-      message(FATAL_ERROR "Tracing requires CyInsightLib. Supply its shared package in CMAKE_PREFIX_PATH or enable CYMCP_INSIGHT_FETCH.")
+    if(NOT CYMCP_INSIGHT_FETCH AND NOT cymcp_insight_local_source)
+      message(FATAL_ERROR "Tracing requires CyInsightLib. Supply local sources with FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB, its shared package in CMAKE_PREFIX_PATH, or enable CYMCP_INSIGHT_FETCH.")
     endif()
     include(FetchContent)
     FetchContent_Declare(CyInsightLib
       GIT_REPOSITORY https://github.com/MrMybal/CyInsightLib.git
-      GIT_TAG fc67532b4e4d4a848820e537b594ccb003ef3895
+      GIT_TAG bc844721f2c1be0d037cc506be4f7d0d921329a4
       GIT_SUBMODULES "")
     # Keep dependency options local: the SDK modules remain static libraries.
     function(cymcp_provide_insight)
@@ -34,6 +41,9 @@ if(CYMCP_ENABLE_INSIGHT)
       FetchContent_MakeAvailable(CyInsightLib)
     endfunction()
     cymcp_provide_insight()
+    if(cymcp_insight_local_source)
+      message(STATUS "CyMCPSDK tracing: local CyInsightLib sources at ${cymcp_insight_local_source}")
+    endif()
   endif()
   get_target_property(cymcp_insight_type CyInsightLib::CyInsightLib TYPE)
   if(NOT cymcp_insight_type STREQUAL "SHARED_LIBRARY" OR NOT TARGET CyInsightLib::Headers)

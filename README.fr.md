@@ -11,8 +11,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de la bibliothèque</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.7.5</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyMCPSDK/releases/tag/v0.5.6"><sub>Télécharger Chat Lab · Windows x64</sub></a></p>
+      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.7.6</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyMCPSDK/releases/tag/v0.7.6"><sub>Télécharger Chat Lab · Windows x64</sub></a></p>
     </td>
   </tr>
 </table>
@@ -23,7 +23,7 @@ Une bibliothèque C++20 modulaire pour les développeurs qui veulent permettre a
 d'utiliser leur app, intégrer des conversations et accéder aux outils d'autres applications.
 Elle fournit des transports SDK/MCP natifs et un panneau de tchat Markdown CyUI optionnel.
 
-> **EN DÉVELOPPEMENT · 0.7.5**
+> **EN DÉVELOPPEMENT · 0.7.6**
 >
 > L'exemple de tchat Windows est disponible en ZIP portable. L'exemple Linux en fenêtre se compile
 > localement avec SDL3 ; le paquetage macOS et l'installation des dépendances restent en cours.
@@ -64,6 +64,7 @@ catalogue pour un choix explicite du modèle.
 | `CyMCP::AI` | Factories fournisseurs, transports CLI/ACP/API, conversations et échanges d'outils |
 | `CyMCP::Local` | Supervision d'un moteur local et téléchargements de dépendances vérifiés |
 | `CyMCP::ChatUI` | Contrôleur asynchrone et panneau de tchat CyUI natif optionnels |
+| `CyMCP::Insight` | Politique d'instrumentation CyInsightLib partagée et optionnelle |
 | `CyMCP::SDK` | Agrégat SDK sans dépendance graphique |
 
 Les politiques hôtes peuvent restreindre les opérations ou autoriser explicitement toutes les
@@ -78,9 +79,8 @@ natif et ripgrep optionnel sont décrits dans le [guide optimisation](Documentat
 
 ## Installation
 
-Télécharger [Chat Lab 0.5.6 pour Windows x64](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.5.6/CyMCPSDK-ChatLab-0.5.6-windows-x64.zip).
+Télécharger [Chat Lab 0.7.6 pour Windows x64](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.7.6/CyMCPSDK-ChatLab-0.7.6-windows-x64.zip).
 La release contient l'exemple de tchat. Compiler le SDK C++ depuis les sources pour l'intégrer dans votre app.
-L'exemple publié 0.5.6 précède les sources actuelles 0.7.5 ; certaines commandes du manuel demandent une compilation des sources.
 Pour Chat Lab : Windows 10/11 x64, runtime Microsoft Visual C++ 2015–2022 x64 et DX11
 (repli WARP disponible). Garder `Documentation/`, `licenses/` et les notices à côté de l'exécutable.
 

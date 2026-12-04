@@ -2,6 +2,17 @@
 
 [English](VERSION.md) · [Manuel](Documentation/Documentation.html#/fr/overview)
 
+## 0.7.6 — Traces CyInsightLib partagées
+
+- Instrumenter les modules du SDK et les trois exemples avec un runtime partagé
+  CyInsightLib 0.1.1 optionnel, figé sur sa révision publiée sur GitHub.
+- Confier la session de capture à l'application. Définir `CYMCP_TRACE_FILE` pour
+  enregistrer les portées, workers, compteurs, diagnostics et frames de Chat Lab en `.cytrace`.
+- Garder les traces désactivées par défaut, sans runtime de profilage ni dépendance réseau.
+  Accepter les sources locales explicites et les paquets partagés installés.
+- Exporter la politique commune `CyMCP::Insight` et distribuer le runtime et sa notice MIT
+  avec les exemples Windows instrumentés. Actualiser le manuel hors ligne bilingue.
+
 ## 0.7.5 — Chat Lab en fenêtre sous Linux
 
 - Ajouter des annonces d’identité MCP locales optionnelles et des sondes bornées modernes/historiques,

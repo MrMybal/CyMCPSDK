@@ -4,7 +4,7 @@ title: Start Chat Lab
 description: Open the Windows example and send a local demonstration message before choosing an AI provider.
 section: Start here
 order: 1
-revision: 5
+revision: 6
 parent: overview
 previous: overview#workflows
 next: chat-lab#connect
@@ -15,9 +15,8 @@ next: chat-lab#connect
 **Goal:** send a message to the local demonstration, then connect your own provider.
 The demonstration needs no AI account, model or network connection.
 
-For Windows 10/11 x64, extract the complete [published Chat Lab 0.5.6 ZIP](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.5.6/CyMCPSDK-ChatLab-0.5.6-windows-x64.zip)
-and run `cymcp_chat_app.exe`. That published example predates the current 0.7.5 source;
-some controls described here require a source build.
+For Windows 10/11 x64, extract the complete [published Chat Lab 0.7.6 ZIP](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.7.6/CyMCPSDK-ChatLab-0.7.6-windows-x64.zip)
+and run `cymcp_chat_app.exe`.
 Keep `Documentation/`, `configs/`, `licenses/`, `LICENSE` and `THIRD_PARTY_NOTICES.md`
 beside the executable. Install the Microsoft Visual C++ 2015–2022 x64 runtime if needed.
 The renderer uses DX11, with a WARP fallback.

@@ -4,7 +4,7 @@ title: Integrate the C++ library
 description: Link only the modules your host needs and keep provider work outside its UI thread.
 section: Develop with the SDK
 order: 20
-revision: 5
+revision: 6
 previous:
 next: operations#registry
 ---
@@ -53,6 +53,38 @@ target_link_libraries(my_app PRIVATE CyMCP::Core CyMCP::MCP CyMCP::AI)
 Alternatively use `add_subdirectory(external/CyMCPSDK)`. Disable unneeded modules with
 `CYMCP_BUILD_HTTP`, `CYMCP_BUILD_PLATFORM`, `CYMCP_BUILD_MCP`, `CYMCP_BUILD_AI` and
 `CYMCP_BUILD_LOCAL`; CMake checks dependencies. `core-only` builds the operation core.
+
+## Trace the SDK and application {#tracing}
+
+Enable `CYMCP_ENABLE_INSIGHT=ON`, or use the `insight` CMake preset, to instrument
+the SDK and examples with the shared CyInsightLib 0.1.1 runtime. Tracing is off
+by default; disabled builds need no profiling runtime or network download.
+The Windows build script accepts `-Insight`. The published Windows example
+includes the profiling DLL and its MIT notice.
+
+Set a writable UTF-8 output path before launching an instrumented example:
+
+```powershell
+$env:CYMCP_TRACE_FILE = "$PWD/chat-lab.cytrace"
+./cymcp_chat_app.exe
+Remove-Item Env:CYMCP_TRACE_FILE
+```
+
+Close Chat Lab normally to finalize the capture, then open the `.cytrace` in
+CyInsights. Captures contain static scope names and source locations, numeric
+metrics, worker activity and Chat Lab frames; SDK instrumentation omits prompts,
+credentials, operation arguments and results. A capture failure does not stop
+the application's work. Without `CYMCP_TRACE_FILE`, examples open no capture.
+
+For your own application, link `CyMCP::Insight` with your selected SDK modules.
+Use `<cymcp/insight.hpp>` and `CYMCP_INSIGHT_SCOPE("Application/Work")` in its code.
+The application owns one `cyi::Session`; its libraries only emit instrumentation.
+Close measured scopes and join producers before stopping the session. Rebuild
+all components with compatible headers and the same shared runtime.
+
+Use `FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB` for explicit local sources, or provide
+a shared CyInsightLib 0.1.1 package through `CMAKE_PREFIX_PATH`. The source guide
+`Docs/Debugging.md` describes offline builds, capture lifetime and host integration.
 
 ## Create a conversation {#providers}
 

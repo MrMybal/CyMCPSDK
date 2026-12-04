@@ -4,7 +4,7 @@ title: Licenses and components
 description: Understand the MIT SDK license and separately licensed optional components.
 section: Help
 order: 31
-revision: 4
+revision: 5
 previous: troubleshooting#help
 next:
 ---
@@ -23,6 +23,7 @@ Keep the copyright and permission notice with redistributed copies. The source r
 | cpp-httplib 0.66.0 | MIT | Local HTTP server and test fixtures |
 | PicoSHA2 | MIT | Artifact verification |
 | Host libcurl | curl license and host TLS terms | HTTP(S) on Windows/Linux/macOS |
+| CyInsightLib 0.1.1 | MIT | Optional SDK and application tracing through one shared runtime |
 | CyUI, Dear ImGui, MD4C | MIT | Optional native chat rendering |
 | SDL3 | zlib | Linux windowed example only |
 | stb image/image_write | MIT option | Linux example image decoding and PNG capture |

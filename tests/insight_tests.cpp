@@ -8,6 +8,10 @@
 
 #if CYMCP_INSIGHT_ENABLED
 namespace {
+template <class Collection> void check_scope_integrity(const Collection& collection) {
+    // CyInsightLib 0.1.1 reports misuse separately from dropped events.
+    check(collection.scope_errors == 0, "No scope or track misuse recorded");
+}
 struct Visitor : cyi::TraceVisitor {
     std::set<std::string> sites;
     std::set<std::uint32_t> threads;
@@ -41,6 +45,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
             check(read, error.c_str());
             check(summary.complete && !summary.dropped && !summary.oversized,
                   "Example capture complete without lost records");
+            check_scope_integrity(summary);
             check(visitor.sites.contains(argv[2]), "Expected application scope");
             std::cout << summary.events << " events, " << visitor.sites.size() << " sites, "
                       << visitor.threads.size() << " threads, frames=" << visitor.frame << '\n';
@@ -92,6 +97,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
         session.Pump();
         const auto snapshot = session.Read();
         check(snapshot.error.empty() && snapshot.dropped == 0, "Healthy live collection");
+        check_scope_integrity(snapshot);
         check(!snapshot.latest_scopes.empty(), "Live scopes available");
         session.Stop();
         Visitor visitor;
@@ -100,6 +106,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
         check(read, error.c_str());
         check(summary.complete && !summary.dropped && !summary.oversized,
               "Complete capture with no lost records");
+        check_scope_integrity(summary);
         for (const auto* site :
              {"CyMCP.Test/Application", "CyMCP.Core/Registry::invoke", "CyMCP.Core/Executor::work"})
             check(visitor.sites.contains(site), site);

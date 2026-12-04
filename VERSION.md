@@ -2,6 +2,17 @@
 
 [Français](VERSION.fr.md) · [Manual](Documentation/Documentation.html#/en/overview)
 
+## 0.7.6 — Shared CyInsightLib tracing
+
+- Instrument SDK modules and the three examples through one optional shared
+  CyInsightLib 0.1.1 runtime, pinned to its published GitHub revision.
+- Let the application own the capture session. Set `CYMCP_TRACE_FILE` to record
+  scopes, worker activity, counters, diagnostics and Chat Lab frames in a `.cytrace` file.
+- Keep tracing disabled by default, with no profiling runtime or network dependency.
+  Support explicit local source overrides and installed shared packages.
+- Export the common `CyMCP::Insight` policy and deploy the runtime and MIT notice
+  with instrumented Windows examples. Refresh the bilingual offline manual.
+
 ## 0.7.5 — Linux windowed Chat Lab
 
 - Add optional local MCP identity advertisements and bounded modern/legacy probes,

@@ -27,12 +27,14 @@ by the host; the Linux package includes these notices. These dependencies
 are confined to the optional example application.
 CyUI source is supplied by the host and is not vendored into this repository.
 The base SDK does not acquire any GUI dependency.
-Optional SDK instrumentation uses CyInsightLib 0.1.0 (MIT), pinned to
-`fc67532b4e4d4a848820e537b594ccb003ef3895` from
+Optional SDK instrumentation uses CyInsightLib 0.1.1 (MIT), with the default GitHub source pinned to
+`bc844721f2c1be0d037cc506be4f7d0d921329a4` from
 https://github.com/MrMybal/CyInsightLib. Its license is in
 `third_party/cyinsightlib/LICENSE`. Traced Windows applications ship one shared
 `CyInsightLib.dll` and `licenses/CyInsightLib-MIT.txt`. The default build does not
 fetch or link CyInsightLib.
+An explicit local source checkout or host package overrides the default source;
+instrumented components must be rebuilt and deployed with the same shared runtime.
 External providers, engines and downloaded packages retain
 their own terms; their licenses are not changed by this project.
 
