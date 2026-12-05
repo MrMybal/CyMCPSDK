@@ -1,3 +1,4 @@
+#include "../src/http_transfer.hpp"
 #include "test.hpp"
 #include <cymcp/mcp.hpp>
 #include <fstream>
@@ -7,6 +8,66 @@ using namespace cymcp;
 using namespace std::chrono_literals;
 namespace {
 constexpr auto revision = "2026-07-28";
+void http_idle_polling() {
+    const auto start = Clock::now();
+    auto now = start;
+    std::atomic<std::int64_t> activity{now.time_since_epoch().count()};
+    int received = 0;
+    detail::poll_http_transfer(
+        250ms, {}, activity,
+        [&] {
+            activity = now.time_since_epoch().count();
+            return ++received < 4;
+        },
+        [&](auto) { now += 300ms; }, // Thread resumes late; the peer has queued more bytes.
+        [&] { return now; });
+    check(received == 4 && now - start > 250ms,
+          "Queued bytes are consumed before deciding that a delayed poll was idle");
+
+    now = start;
+    activity = now.time_since_epoch().count();
+    int steps = 0;
+    detail::poll_http_transfer(
+        250ms, {}, activity,
+        [&] {
+            now += 300ms;
+            activity = now.time_since_epoch().count();
+            return ++steps < 2;
+        },
+        [&](auto wait) {
+            check(wait == 40ms,
+                  "Polling uses the activity recorded by the latest receive callback");
+        },
+        [&] { return now; });
+
+    now = start;
+    activity = now.time_since_epoch().count();
+    expect_error("Timeout", [&] {
+        detail::poll_http_transfer(
+            250ms, {}, activity, [] { return true; }, [&](auto wait) { now += wait; },
+            [&] { return now; });
+    });
+    check(now - start == 250ms, "A silent peer still times out at the original idle deadline");
+
+    Cancellation cancelled;
+    cancelled.cancel();
+    bool performed = false;
+    auto perform = [&] {
+        performed = true;
+        return false;
+    };
+    expect_error("Cancelled", [&] {
+        detail::poll_http_transfer(
+            250ms, cancelled, activity, perform, [](auto) {}, [&] { return now; });
+    });
+    Cancellation expired;
+    expired.deadline = start;
+    expect_error("Timeout", [&] {
+        detail::poll_http_transfer(
+            250ms, expired, activity, perform, [](auto) {}, [&] { return now; });
+    });
+    check(!performed, "Cancellation and the total deadline are checked before receiving bytes");
+}
 Json request(int id, const std::string& method, Json params = Json::object()) {
     params["_meta"] = {{"io.modelcontextprotocol/protocolVersion", revision},
                        {"io.modelcontextprotocol/clientCapabilities", Json::object()}};
@@ -302,6 +363,13 @@ void legacy_http_sessions() {
 }
 void independent_peer() {
     httplib::Server server;
+    std::promise<void> workers_created;
+    auto workers_ready = workers_created.get_future();
+    server.new_task_queue = [&] {
+        auto pool = std::make_unique<httplib::ThreadPool>(2, 2);
+        workers_created.set_value();
+        return pool.release();
+    };
     const std::string name = "caf\xc3\xa9";
     std::atomic<int> calls = 0;
     server.Get("/progress", [](const httplib::Request&, httplib::Response& res) {
@@ -412,6 +480,10 @@ void independent_peer() {
         }
     } stop{server};
     server.wait_until_ready();
+    // httplib marks the listener running before constructing its worker pool.
+    // Do not charge a busy machine's thread startup to the stream's 250 ms idle limit.
+    check(workers_ready.wait_for(5s) == std::future_status::ready,
+          "Independent HTTP peer workers are ready before measuring stream inactivity");
     HttpRequest progress;
     progress.url = "http://127.0.0.1:" + std::to_string(port) + "/progress";
     progress.timeout = 0ms;
@@ -531,6 +603,7 @@ int main(int argc, char** argv) {
             std::cout << checks << " long MCP transport checks passed\n";
             return 0;
         }
+        http_idle_polling();
         stdio_calls(std::filesystem::absolute(argv[0]));
         stdio_shutdown(std::filesystem::absolute(argv[0]));
         server_requests();

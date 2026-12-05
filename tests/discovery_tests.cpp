@@ -69,7 +69,14 @@ struct Server {
     std::atomic_int generations{0};
     std::string url;
     std::atomic_bool empty{false};
+    std::promise<void> workers_created;
     Server() {
+        auto workers_ready = workers_created.get_future();
+        http.new_task_queue = [this] {
+            auto pool = std::make_unique<httplib::ThreadPool>(2, 2);
+            workers_created.set_value();
+            return pool.release();
+        };
         http.Get("/v1/models", [this](const auto&, auto& response) {
             response.set_content(
                 Json(
@@ -87,6 +94,13 @@ struct Server {
         url = "http://127.0.0.1:" + std::to_string(port) + "/v1";
         thread = std::thread([this] { http.listen_after_bind(); });
         http.wait_until_ready();
+        // The listener's ready flag precedes creation of httplib's worker pool.
+        // Finish that startup before testing the provider's short probe deadline.
+        if (workers_ready.wait_for(std::chrono::seconds(5)) != std::future_status::ready) {
+            http.stop();
+            thread.join();
+            throw std::runtime_error("HTTP discovery fixture workers did not start");
+        }
     }
     ~Server() {
         http.stop();
