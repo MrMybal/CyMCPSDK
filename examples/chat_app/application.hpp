@@ -329,10 +329,13 @@ struct App {
         error.clear();
     }
     void browse_executable() {
-        request_files(window, [this](const auto& selected) {
-            if (!selected.empty())
-                assign(executable, path_utf8(selected.front()));
-        }, true);
+        request_files(
+            window,
+            [this](const auto& selected) {
+                if (!selected.empty())
+                    assign(executable, path_utf8(selected.front()));
+            },
+            true);
     }
     void load(const std::filesystem::path& path) {
         std::ifstream file(path, std::ios::binary);
@@ -400,7 +403,11 @@ struct App {
             commands.configure_services(std::move(storage_options),
                                         command_config.value("notifications", false), performance);
         app_tools = command_config.value("attach_to_ai", false);
+        if (command_config.contains("documentation"))
+            commands.configure_documentation(
+                chat_example::documentation_from_config(command_config.at("documentation")));
         commands.deferred_tools(command_config.value("deferred_tools", false));
+        commands.code_mode(command_config.value("code_mode", false));
         if (config.contains("app_commands"))
             commands.configure_mcp_access(chat_example::mcp_access_from_config(command_config),
                                           command_config.value("mcp_port", 0));

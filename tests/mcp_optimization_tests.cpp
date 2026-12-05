@@ -6,6 +6,23 @@
 using namespace cymcp;
 using namespace std::chrono_literals;
 namespace {
+ToolGatewayOptions documented_options() {
+    ToolGatewayOptions options;
+    DocumentationLink ai;
+    ai.id = "ai";
+    ai.title = "AI guide";
+    ai.uri = "https://example.invalid/docs/ai.md";
+    ai.kind = "ai";
+    ai.format = "markdown";
+    auto manual = ai;
+    manual.id = "manual";
+    manual.title = "Complete manual";
+    manual.uri = "https://example.invalid/docs/Documentation.html#/fr/overview";
+    manual.kind = "app";
+    manual.format = "cydoc";
+    options.documentation = {ai, manual};
+    return options;
+}
 auto operations(std::atomic_int& calls) {
     auto target = std::make_shared<Registry>(Policy::allow_all());
     for (int n = 0; n < 80; ++n)
@@ -44,7 +61,7 @@ std::string collect(McpClient& client, const std::string& uri) {
 }
 int fixture() {
     std::atomic_int calls{0};
-    ToolGateway gateway(operations(calls));
+    ToolGateway gateway(operations(calls), documented_options());
     McpServerOptions options;
     options.resources = gateway.resources();
     options.page_size = 2;
@@ -55,7 +72,26 @@ void gateway_transport(McpClient& client) {
     client.connect();
     check(client.list_tools().size() == 5,
           "Bootstrap tools are compatible with paginated MCP discovery");
-    auto search = client.call_tool("cy_tools_search", {{"query", "op_17"}});
+    check(client.list_tools().dump().find("example.invalid") == std::string::npos,
+          "MCP tool discovery announces documentation capability without sending its links or "
+          "content");
+    auto documentation =
+        client.call_tool("cy_tools_search", {{"view", "documentation"}, {"kind", "app"}})
+            .at("structuredContent");
+    check(
+        documentation["total_documents"] == 1 &&
+            documentation["documentation"][0]["format"] == "cydoc" &&
+            documentation["documentation"][0]["readable"] == false &&
+            documentation["documentation"][0]["uri"] ==
+                "https://example.invalid/docs/Documentation.html#/fr/overview",
+        "MCP returns typed CyDoc links only on request, preserving the route without fetching it");
+    auto categories =
+        client.call_tool("cy_tools_search", {{"view", "categories"}}).at("structuredContent");
+    check(categories["categories"] == Json::array({{{"name", "general"}, {"functions", 81}}}) &&
+              categories["total_functions"] == 81 && categories["total_categories"] == 1,
+          "MCP lists categories and exact function counts without loading operation schemas");
+    auto search =
+        client.call_tool("cy_tools_search", {{"query", "op_17"}, {"category", "general"}});
     check(search["structuredContent"]["tools"].size() == 1,
           "MCP searches without retrieving every operation schema");
     auto schema = client.call_tool("cy_tools_describe", {{"name", "op_17"}});
@@ -73,6 +109,21 @@ void gateway_transport(McpClient& client) {
         collect(client, large["structuredContent"]["resource"]["uri"].get<std::string>()));
     check(data["text"] == std::string(200000, 'x') + " é🙂",
           "MCP resource reads reconstruct the entire large result");
+    auto filtered =
+        client
+            .call_tool("cy_tools_call", {{"name", "op_17"},
+                                         {"arguments", {{"state", "ERROR"}, {"value", 17}}},
+                                         {"grep", {{"text", "ERROR"}, {"context_lines", 1}}}})
+            .at("structuredContent");
+    check(filtered["matches"].size() == 1 && filtered["matches"][0]["line"] == 2 &&
+              filtered["matches"][0]["after"][0]["text"] == "  \"value\": 17",
+          "MCP transports native result grep and line context without a helper process");
+    auto scoped =
+        client
+            .call_tool("cy_resources_grep", {{"uri", filtered["resource"]["uri"]}, {"text", "17"}})
+            .at("structuredContent");
+    check(scoped["matches"].size() == 1 && scoped["matches"][0]["line"] == 3,
+          "MCP can search an already retained private result using its resource handle");
     check(client.list_resources().empty(),
           "Private result resources are not advertised to other clients");
 }
@@ -251,7 +302,7 @@ int main(int argc, char** argv) {
         if (argc == 2 && std::string(argv[1]) == "--serve")
             return fixture();
         std::atomic_int calls{0};
-        ToolGateway gateway(operations(calls));
+        ToolGateway gateway(operations(calls), documented_options());
         McpServerOptions options;
         options.resources = gateway.resources();
         options.page_size = 2;

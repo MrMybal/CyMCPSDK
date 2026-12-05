@@ -59,18 +59,19 @@ struct PerformanceMonitor::Impl {
     };
     std::map<std::pair<std::string, std::string>, Totals> totals;
     PrivateOutputFile file{nullptr, &std::fclose};
-    std::jthread writer;
+    std::thread writer;
+    bool stopping = false;
     explicit Impl(PerformanceOptions o) : options(std::move(o)) {
         if (!options.records || options.records > 100000 || !options.labels ||
             options.labels > 10000 || !options.pending || options.pending > 100000)
             throw Error("InvalidOptions", "Invalid performance monitor limits");
         if (!options.jsonl_file.empty()) {
             file = open_private_output_file(options.jsonl_file);
-            writer = std::jthread([this](std::stop_token stop) {
+            writer = std::thread([this] {
                 std::unique_lock lock(mutex);
                 for (;;) {
-                    wake.wait(lock, [&] { return stop.stop_requested() || !pending.empty(); });
-                    if (pending.empty() && stop.stop_requested())
+                    wake.wait(lock, [&] { return stopping || !pending.empty(); });
+                    if (pending.empty() && stopping)
                         break;
                     auto value = std::move(pending.front());
                     pending.pop_front();
@@ -88,7 +89,7 @@ struct PerformanceMonitor::Impl {
     }
     ~Impl() {
         if (writer.joinable()) {
-            writer.request_stop();
+            { std::lock_guard lock(mutex); stopping = true; }
             wake.notify_all();
             writer.join();
         }

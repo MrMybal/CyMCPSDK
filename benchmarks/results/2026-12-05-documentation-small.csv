@@ -1,0 +1,13 @@
+mode,repeat,turn,kind,correct,first_input_tokens,inputTokens,cachedInputTokens,cacheWriteInputTokens,outputTokens,reasoningOutputTokens,totalTokens,uncachedInputTokens,cumulative_total_tokens,tool_calls,output_bytes
+plain,1,0,startup,True,9047,9047,0,0,15,0,9062,9047,9062,0,0
+plain,1,1,find_and_read,True,9145,69332,56320,0,218,26,69550,13012,78612,6,10259
+plain,1,2,apply_documentation,True,12267,37225,12160,0,114,0,37339,25065,115951,2,715
+index,1,0,startup,True,9102,9102,0,0,15,0,9117,9102,9117,0,0
+index,1,1,find_and_read,True,9200,40159,9088,0,165,37,40324,31071,49441,3,8936
+index,1,2,apply_documentation,True,11946,48580,35840,0,138,0,48718,12740,98159,3,1072
+index,2,0,startup,True,9102,9102,0,0,15,0,9117,9102,9117,0,0
+index,2,1,find_and_read,True,9200,40159,27904,0,156,28,40315,12255,49432,3,8936
+index,2,2,apply_documentation,True,11937,48538,35712,0,134,0,48672,12826,98104,3,1072
+plain,2,0,startup,True,9047,9047,0,0,15,0,9062,9047,9062,0,0
+plain,2,1,find_and_read,True,9145,69354,46720,0,190,0,69544,22634,78606,6,10259
+plain,2,2,apply_documentation,True,12243,37153,24320,0,114,0,37267,12833,115873,2,715

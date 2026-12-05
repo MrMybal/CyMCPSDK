@@ -1,0 +1,13 @@
+mode,repeat,turn,kind,correct,first_input_tokens,inputTokens,cachedInputTokens,cacheWriteInputTokens,outputTokens,reasoningOutputTokens,totalTokens,uncachedInputTokens,cumulative_total_tokens,tool_calls,output_bytes
+plain,1,0,startup,True,9017,9017,0,0,15,0,9032,9017,9032,0,0
+plain,1,1,precise,True,9084,46252,27264,0,114,0,46366,18988,55398,4,836
+plain,1,2,chained,True,9513,68801,47872,0,172,0,68973,20929,124371,6,1802
+group,1,0,startup,True,9017,9017,0,0,15,0,9032,9017,9032,0,0
+group,1,1,precise,True,9102,68401,46080,0,188,29,68589,22321,77621,6,7552
+group,1,2,chained,True,10942,78682,66176,0,179,0,78861,12506,156482,6,1541
+group,2,0,startup,True,9017,9017,0,0,15,0,9032,9017,9032,0,0
+group,2,1,precise,True,9102,46765,27264,0,113,0,46878,19501,55910,4,1290
+group,2,2,chained,True,9655,69679,48640,0,178,0,69857,21039,125767,6,1541
+plain,2,0,startup,True,9017,9017,0,0,15,0,9032,9017,9032,0,0
+plain,2,1,precise,True,9084,68841,46592,0,232,77,69073,22249,78105,6,7098
+plain,2,2,chained,True,10865,78287,65792,0,170,0,78457,12495,156562,6,1802

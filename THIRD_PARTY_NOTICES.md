@@ -27,6 +27,12 @@ by the host; the Linux package includes these notices. These dependencies
 are confined to the optional example application.
 CyUI source is supplied by the host and is not vendored into this repository.
 The base SDK does not acquire any GUI dependency.
+Optional embedded Code Mode statically compiles the MIT-licensed QuickJS-NG 0.18.0
+interpreter core from https://github.com/quickjs-ng/quickjs, pinned to
+`d7215b0ad3fc2c562e8317fd9bca058fd4863804`. Its upstream LICENSE is installed as
+`share/CyMCPSDK/licenses/QuickJS-NG-MIT.txt`. No JavaScript CLI, libc modules,
+runtime DLL or Node.js runtime is distributed. The default SDK build does not
+fetch or link QuickJS-NG.
 Optional SDK instrumentation uses CyInsightLib 0.1.1 (MIT), with the default GitHub source pinned to
 `bc844721f2c1be0d037cc506be4f7d0d921329a4` from
 https://github.com/MrMybal/CyInsightLib. Its license is in

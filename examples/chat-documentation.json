@@ -1,0 +1,29 @@
+{
+  "provider": "demo",
+  "app_commands": {
+    "attach_to_ai": true,
+    "documentation": {
+      "enabled": true,
+      "entries": [
+        {
+          "id": "ai-guide",
+          "title": "Application AI guide",
+          "uri": "file:///D:/MyApp/Documentation/DocAI.md",
+          "kind": "ai",
+          "format": "markdown",
+          "mimeType": "text/markdown",
+          "language": "en"
+        },
+        {
+          "id": "app-manual",
+          "title": "Complete application manual (CyDoc)",
+          "uri": "file:///D:/MyApp/Documentation/Documentation.html#/fr/overview",
+          "kind": "app",
+          "format": "cydoc",
+          "mimeType": "text/html",
+          "language": "fr"
+        }
+      ]
+    }
+  }
+}

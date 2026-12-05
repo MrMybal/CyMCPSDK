@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-05T12:20:00.037195+00:00",
+  "finished_utc": "2026-12-05T12:21:07.399477+00:00",
+  "success": true,
+  "protocol": "240 functions, 12 categories; fresh threads, startup + two requests each; same five SDK tools, no Code Mode",
+  "runs": [
+    {
+      "mode": "plain",
+      "repeat": 1,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 124070,
+        "cachedInputTokens": 75136,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 301,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 124371,
+        "uncachedInputTokens": 48934
+      },
+      "condition_respected": true,
+      "native_selection_exact": true,
+      "selection_grounded_in_search_and_schema": true,
+      "native_calls": [
+        {
+          "name": "devices.get_connection",
+          "arguments": {
+            "device_id": "MX-4"
+          }
+        },
+        {
+          "name": "shipping.get_progress",
+          "arguments": {
+            "shipment_id": "SH-203"
+          }
+        },
+        {
+          "name": "billing.get_balance",
+          "arguments": {
+            "invoice_id": "INV-83"
+          }
+        }
+      ],
+      "extra_or_wrong_calls": [],
+      "discovery": {
+        "search_calls": 4,
+        "category_list_calls": 0,
+        "category_filtered_searches": 0,
+        "global_searches": 4,
+        "schema_calls": 3,
+        "empty_function_searches": 1,
+        "unrelated_schema_calls": 0,
+        "returned_function_summaries": 4,
+        "search_queries": [
+          {
+            "query": "printer registered connection status transport"
+          },
+          {
+            "query": "printer"
+          },
+          {
+            "query": "shipment"
+          },
+          {
+            "query": "invoice"
+          }
+        ],
+        "tool_errors": 0
+      },
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "11d56ad1f00e2b3d82bed662404ae58b05d34b3e5a5787d099b817185a75f796",
+      "catalogue_verified": true,
+      "source_sha256": "12f875ae2080890e750d35c0e7494aee59eab1b98d3b89d9f06199c4e7073907",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9017,
+          "measured_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "precise",
+          "expected": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9084,
+          "measured_usage": {
+            "inputTokens": 46252,
+            "cachedInputTokens": 27264,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 114,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 46366,
+            "uncachedInputTokens": 18988
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 55269,
+            "cachedInputTokens": 27264,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 129,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 55398,
+            "uncachedInputTokens": 28005
+          },
+          "tool_statistics": {
+            "calls": 4,
+            "successes": 4,
+            "errors": 0,
+            "arguments_json_bytes": 176,
+            "output_utf8_bytes": 836,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 5,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "chained",
+          "expected": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9513,
+          "measured_usage": {
+            "inputTokens": 68801,
+            "cachedInputTokens": 47872,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 172,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 68973,
+            "uncachedInputTokens": 20929
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 124070,
+            "cachedInputTokens": 75136,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 301,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 124371,
+            "uncachedInputTokens": 48934
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 236,
+            "output_utf8_bytes": 1802,
+            "by_tool": {
+              "cy_tools_call": 2,
+              "cy_tools_describe": 2,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 2638,
+      "all_tool_calls": 10
+    },
+    {
+      "mode": "group",
+      "repeat": 1,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 156100,
+        "cachedInputTokens": 112256,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 382,
+        "reasoningOutputTokens": 29,
+        "totalTokens": 156482,
+        "uncachedInputTokens": 43844
+      },
+      "condition_respected": true,
+      "native_selection_exact": true,
+      "selection_grounded_in_search_and_schema": true,
+      "native_calls": [
+        {
+          "name": "devices.get_connection",
+          "arguments": {
+            "device_id": "MX-4"
+          }
+        },
+        {
+          "name": "shipping.get_progress",
+          "arguments": {
+            "shipment_id": "SH-203"
+          }
+        },
+        {
+          "name": "billing.get_balance",
+          "arguments": {
+            "invoice_id": "INV-83"
+          }
+        }
+      ],
+      "extra_or_wrong_calls": [],
+      "discovery": {
+        "search_calls": 6,
+        "category_list_calls": 1,
+        "category_filtered_searches": 5,
+        "global_searches": 0,
+        "schema_calls": 3,
+        "empty_function_searches": 0,
+        "unrelated_schema_calls": 0,
+        "returned_function_summaries": 24,
+        "search_queries": [
+          {
+            "view": "categories"
+          },
+          {
+            "category": "devices",
+            "query": "printer"
+          },
+          {
+            "category": "devices",
+            "query": "registered"
+          },
+          {
+            "category": "devices"
+          },
+          {
+            "category": "shipping",
+            "query": "shipment"
+          },
+          {
+            "category": "billing",
+            "query": "outstanding"
+          }
+        ],
+        "tool_errors": 0
+      },
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "11d56ad1f00e2b3d82bed662404ae58b05d34b3e5a5787d099b817185a75f796",
+      "catalogue_verified": true,
+      "source_sha256": "6bef14b4d1270e217b9944252ab27773c9f11f78e6510ceceb0e9bfb173a992e",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9017,
+          "measured_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "precise",
+          "expected": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9102,
+          "measured_usage": {
+            "inputTokens": 68401,
+            "cachedInputTokens": 46080,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 188,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 68589,
+            "uncachedInputTokens": 22321
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 77418,
+            "cachedInputTokens": 46080,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 203,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 77621,
+            "uncachedInputTokens": 31338
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 225,
+            "output_utf8_bytes": 7552,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 4
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "chained",
+          "expected": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 10942,
+          "measured_usage": {
+            "inputTokens": 78682,
+            "cachedInputTokens": 66176,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 179,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 78861,
+            "uncachedInputTokens": 12506
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 156100,
+            "cachedInputTokens": 112256,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 382,
+            "reasoningOutputTokens": 29,
+            "totalTokens": 156482,
+            "uncachedInputTokens": 43844
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 283,
+            "output_utf8_bytes": 1541,
+            "by_tool": {
+              "cy_tools_call": 2,
+              "cy_tools_describe": 2,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 9093,
+      "all_tool_calls": 12
+    },
+    {
+      "mode": "group",
+      "repeat": 2,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 125461,
+        "cachedInputTokens": 75904,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 306,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 125767,
+        "uncachedInputTokens": 49557
+      },
+      "condition_respected": true,
+      "native_selection_exact": true,
+      "selection_grounded_in_search_and_schema": true,
+      "native_calls": [
+        {
+          "name": "devices.get_connection",
+          "arguments": {
+            "device_id": "MX-4"
+          }
+        },
+        {
+          "name": "shipping.get_progress",
+          "arguments": {
+            "shipment_id": "SH-203"
+          }
+        },
+        {
+          "name": "billing.get_balance",
+          "arguments": {
+            "invoice_id": "INV-83"
+          }
+        }
+      ],
+      "extra_or_wrong_calls": [],
+      "discovery": {
+        "search_calls": 4,
+        "category_list_calls": 1,
+        "category_filtered_searches": 3,
+        "global_searches": 0,
+        "schema_calls": 3,
+        "empty_function_searches": 0,
+        "unrelated_schema_calls": 0,
+        "returned_function_summaries": 3,
+        "search_queries": [
+          {
+            "view": "categories"
+          },
+          {
+            "category": "devices",
+            "query": "printer"
+          },
+          {
+            "category": "shipping",
+            "query": "shipment"
+          },
+          {
+            "category": "billing",
+            "query": "invoice"
+          }
+        ],
+        "tool_errors": 0
+      },
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "11d56ad1f00e2b3d82bed662404ae58b05d34b3e5a5787d099b817185a75f796",
+      "catalogue_verified": true,
+      "source_sha256": "a3f44e3c25a4bff610a379c37f5180198281843f415fcb960030fe512e0ce779",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9017,
+          "measured_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "precise",
+          "expected": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9102,
+          "measured_usage": {
+            "inputTokens": 46765,
+            "cachedInputTokens": 27264,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 113,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 46878,
+            "uncachedInputTokens": 19501
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 55782,
+            "cachedInputTokens": 27264,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 128,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 55910,
+            "uncachedInputTokens": 28518
+          },
+          "tool_statistics": {
+            "calls": 4,
+            "successes": 4,
+            "errors": 0,
+            "arguments_json_bytes": 160,
+            "output_utf8_bytes": 1290,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 5,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "chained",
+          "expected": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9655,
+          "measured_usage": {
+            "inputTokens": 69679,
+            "cachedInputTokens": 48640,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 178,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 69857,
+            "uncachedInputTokens": 21039
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 125461,
+            "cachedInputTokens": 75904,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 306,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 125767,
+            "uncachedInputTokens": 49557
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 279,
+            "output_utf8_bytes": 1541,
+            "by_tool": {
+              "cy_tools_call": 2,
+              "cy_tools_describe": 2,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 2831,
+      "all_tool_calls": 10
+    },
+    {
+      "mode": "plain",
+      "repeat": 2,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 156145,
+        "cachedInputTokens": 112384,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 417,
+        "reasoningOutputTokens": 77,
+        "totalTokens": 156562,
+        "uncachedInputTokens": 43761
+      },
+      "condition_respected": true,
+      "native_selection_exact": true,
+      "selection_grounded_in_search_and_schema": true,
+      "native_calls": [
+        {
+          "name": "devices.get_connection",
+          "arguments": {
+            "device_id": "MX-4"
+          }
+        },
+        {
+          "name": "shipping.get_progress",
+          "arguments": {
+            "shipment_id": "SH-203"
+          }
+        },
+        {
+          "name": "billing.get_balance",
+          "arguments": {
+            "invoice_id": "INV-83"
+          }
+        }
+      ],
+      "extra_or_wrong_calls": [],
+      "discovery": {
+        "search_calls": 6,
+        "category_list_calls": 0,
+        "category_filtered_searches": 0,
+        "global_searches": 6,
+        "schema_calls": 3,
+        "empty_function_searches": 1,
+        "unrelated_schema_calls": 0,
+        "returned_function_summaries": 25,
+        "search_queries": [
+          {
+            "query": "printer connected transport"
+          },
+          {
+            "query": "printer"
+          },
+          {
+            "query": "device"
+          },
+          {
+            "query": "registered"
+          },
+          {
+            "query": "shipment"
+          },
+          {
+            "query": "invoice"
+          }
+        ],
+        "tool_errors": 0
+      },
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "11d56ad1f00e2b3d82bed662404ae58b05d34b3e5a5787d099b817185a75f796",
+      "catalogue_verified": true,
+      "source_sha256": "0e83ea5a478946dc8764c28bb4ea6a9aefe2e79bef6926326ef7ed9a111af7fe",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9017,
+          "measured_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9017,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9032,
+            "uncachedInputTokens": 9017
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "precise",
+          "expected": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer": {
+            "connected": true,
+            "transport": "usb"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9084,
+          "measured_usage": {
+            "inputTokens": 68841,
+            "cachedInputTokens": 46592,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 232,
+            "reasoningOutputTokens": 77,
+            "totalTokens": 69073,
+            "uncachedInputTokens": 22249
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 77858,
+            "cachedInputTokens": 46592,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 247,
+            "reasoningOutputTokens": 77,
+            "totalTokens": 78105,
+            "uncachedInputTokens": 31266
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 197,
+            "output_utf8_bytes": 7098,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 4
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "chained",
+          "expected": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer": {
+            "balance_cents": 1875,
+            "currency": "EUR",
+            "stage": "in_transit"
+          },
+          "answer_correct": true,
+          "first_input_tokens": 10865,
+          "measured_usage": {
+            "inputTokens": 78287,
+            "cachedInputTokens": 65792,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 170,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 78457,
+            "uncachedInputTokens": 12495
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 156145,
+            "cachedInputTokens": 112384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 417,
+            "reasoningOutputTokens": 77,
+            "totalTokens": 156562,
+            "uncachedInputTokens": 43761
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 236,
+            "output_utf8_bytes": 1802,
+            "by_tool": {
+              "cy_tools_call": 2,
+              "cy_tools_describe": 2,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 8900,
+      "all_tool_calls": 12
+    }
+  ],
+  "identical_sdk_tool_definitions": true,
+  "identical_business_catalogues": true,
+  "usage_source": "rawResponse/completed.usage; unique (threadId,responseId); input+output, cached input included",
+  "limitations": [
+    "Two fresh conversations per condition by default; indicative, no statistical or monetary claim.",
+    "Discovery strategy is prescribed, not autonomously selected.",
+    "Identical SDK schemas expose categories even in control; compares navigation strategy, not removing category schema bytes.",
+    "Initial tokens include common native instructions/tools. Cache hits and strategy prompts differ."
+  ]
+}

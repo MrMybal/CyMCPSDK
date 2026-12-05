@@ -57,6 +57,7 @@ pre-fills conventional settings; remote APIs display their catalogue for an expl
 | CMake target | Purpose |
 | --- | --- |
 | `CyMCP::Core` | Typed operations, schemas, permission policies, cancellation and workers |
+| `CyMCP::CodeMode` | Optional embedded JavaScript orchestration, with no helper executable |
 | `CyMCP::Platform` | Child processes with structured arguments and owned-process cleanup |
 | `CyMCP::Http` | HTTP(S), streaming and authenticated loopback JSON server |
 | `CyMCP::MCP` | MCP tools over stdio and local HTTP JSON, server and client |
@@ -68,11 +69,21 @@ pre-fills conventional settings; remote APIs display their catalogue for an expl
 
 Host policies can restrict operations or explicitly permit all registered actions. Native agent
 permissions remain separate. No Python runtime, AI CLI, inference engine, model, CUDA runtime
-or driver is bundled. Android is deferred.
+or driver is bundled. Android support is limited to Core and embedded Code Mode.
+
+Enable `CYMCP_BUILD_CODE_MODE=ON` to compose tool calls in a fresh embedded VM on
+Windows, Linux and Android. See the [Code Mode integration guide](Docs/CodeMode.md)
+for the C++ API, Chat Lab configuration and execution limits.
 
 Large tool catalogues use on-demand discovery while keeping every command accessible.
+[Category discovery](Docs/ToolDiscovery.md) returns function counts and lets agents
+browse only the selected category.
+An [optional documentation index](Docs/DocumentationIndex.md) exposes AI-guide and
+application-manual links on demand, including CyDoc and other host-defined formats.
 Native MCP resources, private TTL caches and chunked results reduce traffic. Native resource
 grep and optional workspace ripgrep are described in the [optimization guide](Documentation/Documentation.html#/en/optimization).
+[Command result grep](Docs/ResultGrep.md) filters returned lines with context and
+pagination inside the SDK, without an external executable.
 
 ---
 

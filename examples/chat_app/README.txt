@@ -13,6 +13,9 @@ API keys and native session IDs are excluded. Hover the filename for its full pa
 English is the default, including the local Markdown demonstration.
 F1 opens Help. Open full manual opens the offline manual in the selected language.
 Keep the complete Documentation/ directory beside the executable.
+Optional configs/chat-documentation.json advertises AI-guide and CyDoc manual links
+on demand. Replace its illustrative D:/MyApp paths before use. The index never
+opens those files automatically; links need a client reader or registered MCP resource.
 Automatic connection is enabled at startup. Installed native CLIs and supported
 npm packages, environment API keys and running local model services are detected
 in the background. The first available connection opens without sending a message.
@@ -42,6 +45,9 @@ History contains private messages and attachments. API keys are not stored in it
 
 App commands exposes get_counter and set_counter. AI may use app commands attaches
 them on the next Codex or API connection.
+Build with CYMCP_BUILD_CODE_MODE=ON and set app_commands.code_mode=true in JSON
+to expose cy_tools_execute alongside discovery. JavaScript runs inside the SDK;
+no helper executable is needed. See Docs/CodeMode.md for limits and the API.
 Other CLIs use their own native MCP configuration; direct attachment is Unsupported.
 In Settings, open Local MCP, choose an MCP access profile and use Expose local MCP to start on 127.0.0.1.
 Free (selected without an app_commands section) allows reads and writes without a token.

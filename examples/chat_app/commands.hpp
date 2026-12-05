@@ -3,8 +3,39 @@
 #include <cymcp/http.hpp>
 #include <cymcp/mcp.hpp>
 #include <cymcp/search.hpp>
+#ifdef CYMCP_HAS_CODE_MODE
+#include <cymcp/code_mode.hpp>
+#endif
 
 namespace chat_example {
+inline std::vector<cymcp::DocumentationLink> documentation_from_config(const cymcp::Json& config) {
+    std::vector<cymcp::DocumentationLink> result;
+    try {
+        if (!config.is_object())
+            throw cymcp::Error("InvalidOptions", "documentation must be an object");
+        if (!config.value("enabled", true))
+            return result;
+        const auto& entries = config.at("entries");
+        if (!entries.is_array() || entries.empty() || entries.size() > 1024)
+            throw cymcp::Error("InvalidOptions", "Enabled documentation needs 1..1024 entries");
+        for (const auto& entry : entries) {
+            cymcp::DocumentationLink link;
+            link.id = entry.at("id").get<std::string>();
+            link.title = entry.at("title").get<std::string>();
+            link.uri = entry.at("uri").get<std::string>();
+            link.kind = entry.value("kind", link.kind);
+            link.format = entry.value("format", link.format);
+            link.mime_type = entry.value("mimeType", std::string());
+            link.description = entry.value("description", std::string());
+            link.language = entry.value("language", std::string());
+            link.version = entry.value("version", std::string());
+            result.push_back(std::move(link));
+        }
+    } catch (const cymcp::Json::exception&) {
+        throw cymcp::Error("InvalidOptions", "Invalid documentation entries or metadata types");
+    }
+    return result;
+}
 struct McpAccessOption {
     cymcp::LocalAccessProfile profile;
     std::string_view id;
@@ -35,7 +66,11 @@ class Commands {
     std::shared_ptr<cymcp::Registry> registry_;
     std::unique_ptr<cymcp::McpServer> mcp_;
     std::shared_ptr<cymcp::ResourceRegistry> resources_;
+    cymcp::ToolGatewayOptions gateway_options_;
     std::unique_ptr<cymcp::ToolGateway> gateway_;
+#ifdef CYMCP_HAS_CODE_MODE
+    std::unique_ptr<cymcp::CodeModeGateway> code_gateway_;
+#endif
     std::unique_ptr<cymcp::FileSearch> workspace_;
     bool deferred_ = false;
     std::unique_ptr<cymcp::LocalHttpServer> server_;
@@ -115,8 +150,7 @@ class Commands {
                      resources_->replace(counter_resource(value));
                  return cymcp::Json{{"value", value}};
              }});
-        gateway_ = std::make_unique<cymcp::ToolGateway>(registry_, cymcp::ToolGatewayOptions{},
-                                                        resources_);
+        gateway_ = std::make_unique<cymcp::ToolGateway>(registry_, gateway_options_, resources_);
     }
     ~Commands() {
         stop();
@@ -150,14 +184,61 @@ class Commands {
             registry_->set_change_feed(changes_);
             resources_->add(counter_resource(value_.load()));
         }
-        gateway_ = std::make_unique<cymcp::ToolGateway>(registry_, cymcp::ToolGatewayOptions{},
-                                                        resources_);
+        gateway_ = std::make_unique<cymcp::ToolGateway>(registry_, gateway_options_, resources_);
+#ifdef CYMCP_HAS_CODE_MODE
+        if (code_gateway_) {
+            cymcp::CodeModeOptions code_options;
+            code_options.gateway = gateway_options_;
+            code_gateway_ =
+                std::make_unique<cymcp::CodeModeGateway>(registry_, code_options, resources_);
+        }
+#endif
+    }
+    void configure_documentation(std::vector<cymcp::DocumentationLink> links) {
+        if (server_)
+            throw cymcp::Error("Busy", "Configure documentation before starting MCP");
+        auto options = gateway_options_;
+        options.documentation = std::move(links);
+        // Build and validate replacements before changing the active configuration.
+        auto gateway = std::make_unique<cymcp::ToolGateway>(registry_, options, resources_);
+#ifdef CYMCP_HAS_CODE_MODE
+        std::unique_ptr<cymcp::CodeModeGateway> code;
+        if (code_gateway_) {
+            cymcp::CodeModeOptions code_options;
+            code_options.gateway = options;
+            code = std::make_unique<cymcp::CodeModeGateway>(registry_, code_options, resources_);
+        }
+        code_gateway_ = std::move(code);
+#endif
+        gateway_options_ = std::move(options);
+        gateway_ = std::move(gateway);
     }
     std::shared_ptr<const cymcp::Registry> registry() const {
         return registry_;
     }
     std::shared_ptr<const cymcp::Registry> ai_registry() const {
-        return deferred_ ? gateway_->tools() : registry_;
+#ifdef CYMCP_HAS_CODE_MODE
+        if (code_gateway_)
+            return code_gateway_->tools();
+#endif
+        return deferred_ || !gateway_options_.documentation.empty() ? gateway_->tools() : registry_;
+    }
+    void code_mode(bool enabled) {
+        if (server_)
+            throw cymcp::Error("Busy", "Configure Code Mode before starting MCP");
+#ifdef CYMCP_HAS_CODE_MODE
+        if (enabled) {
+            cymcp::CodeModeOptions options;
+            options.gateway = gateway_options_;
+            code_gateway_ =
+                std::make_unique<cymcp::CodeModeGateway>(registry_, options, resources_);
+        } else
+            code_gateway_.reset();
+#else
+        if (enabled)
+            throw cymcp::Error("Unsupported",
+                               "Build with CYMCP_BUILD_CODE_MODE=ON to enable embedded Code Mode");
+#endif
     }
     void deferred_tools(bool enabled) {
         if (server_)

@@ -1,0 +1,10 @@
+{
+  "provider": "demo",
+  "automatic": false,
+  "app_commands": {
+    "code_mode": true,
+    "attach_to_ai": true,
+    "mcp": true,
+    "access_profile": "protected"
+  }
+}

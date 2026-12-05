@@ -3,6 +3,9 @@
 #include <cymcp/insight.hpp>
 #include <cymcp/performance.hpp>
 #include <cymcp/resources.hpp>
+#ifdef CONSUMER_HAS_CODE_MODE
+#include <cymcp/code_mode.hpp>
+#endif
 #ifdef CONSUMER_HAS_MCP_HTTP
 #include <cymcp/mcp.hpp>
 #endif
@@ -41,6 +44,11 @@ int main() {
     operations->set_performance_monitor(performance);
     operations->set_change_feed(std::make_shared<cymcp::ChangeFeed>());
     cymcp::ToolGateway gateway(operations);
+#ifdef CONSUMER_HAS_CODE_MODE
+    cymcp::CodeModeGateway code(operations);
+    if (code.execute("return input.a + input.b;", {{"a", 20}, {"b", 22}}).at("result") != 42)
+        return 7;
+#endif
 #ifdef CONSUMER_HAS_MCP_HTTP
     cymcp::McpServer mcp(*operations, "Installed consumer");
     cymcp::LocalMcpEndpoint identity;

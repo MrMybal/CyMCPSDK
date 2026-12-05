@@ -2,6 +2,8 @@
 
 Pour instrumenter le SDK, vos bibliothèques et l'application dans une session
 CyInsightLib commune, voir le [guide de débogage et profilage](Debugging.md).
+Pour publier les liens vers le guide IA et le manuel de l'application à la demande,
+voir l'[index de documentation optionnel](DocumentationIndex.md).
 
 ## Une opération, plusieurs accès
 

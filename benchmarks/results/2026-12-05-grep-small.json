@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-05T11:52:55.823627+00:00",
+  "finished_utc": "2026-12-05T11:53:37.178913+00:00",
+  "protocol": "three fresh threads, two requests each; same five tools; no Code Mode",
+  "success": true,
+  "runs": [
+    {
+      "mode": "full",
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "condition_respected": true,
+      "usage": {
+        "inputTokens": 103133,
+        "cachedInputTokens": 60288,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 306,
+        "reasoningOutputTokens": 40,
+        "totalTokens": 103439,
+        "uncachedInputTokens": 42845
+      },
+      "native_calls": {
+        "log_calls": 1,
+        "service_calls": 1
+      },
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "answer_correct": true,
+          "answer": {
+            "ready": true
+          },
+          "expected": {
+            "ready": true
+          },
+          "first_input_tokens": 8937,
+          "measured_usage": {
+            "inputTokens": 8937,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8952,
+            "uncachedInputTokens": 8937
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 8937,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8952,
+            "uncachedInputTokens": 8937
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "elapsed_ms": 3609.0,
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "logs",
+          "answer_correct": true,
+          "answer": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "expected": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "first_input_tokens": 9041,
+          "measured_usage": {
+            "inputTokens": 47757,
+            "cachedInputTokens": 26880,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 141,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 47898,
+            "uncachedInputTokens": 20877
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 56694,
+            "cachedInputTokens": 26880,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 156,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 56850,
+            "uncachedInputTokens": 29814
+          },
+          "tool_statistics": {
+            "calls": 4,
+            "successes": 4,
+            "errors": 0,
+            "arguments_json_bytes": 120,
+            "output_utf8_bytes": 6894,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "elapsed_ms": 11578.0,
+          "model_responses": 5,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "services",
+          "answer_correct": true,
+          "answer": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "expected": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "first_input_tokens": 11169,
+          "measured_usage": {
+            "inputTokens": 46439,
+            "cachedInputTokens": 33408,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 150,
+            "reasoningOutputTokens": 40,
+            "totalTokens": 46589,
+            "uncachedInputTokens": 13031
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 103133,
+            "cachedInputTokens": 60288,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 306,
+            "reasoningOutputTokens": 40,
+            "totalTokens": 103439,
+            "uncachedInputTokens": 42845
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 113,
+            "output_utf8_bytes": 5315,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 1
+            }
+          },
+          "elapsed_ms": 11235.0,
+          "model_responses": 4,
+          "compactions": 0
+        }
+      ],
+      "catalogue_verified": true,
+      "model_received_all_five_tool_definitions": true,
+      "source_sha256": "9d0dd8c4c2cc32d7745114b6a8575e0864fff6b54e465a3a7ea81e2d2522fbd2",
+      "all_tool_output_bytes": 12209,
+      "all_tool_calls": 7,
+      "resource_reads": 0
+    },
+    {
+      "mode": "grep0",
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "condition_respected": true,
+      "usage": {
+        "inputTokens": 149289,
+        "cachedInputTokens": 99072,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 656,
+        "reasoningOutputTokens": 189,
+        "totalTokens": 149945,
+        "uncachedInputTokens": 50217
+      },
+      "native_calls": {
+        "log_calls": 1,
+        "service_calls": 1
+      },
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "answer_correct": true,
+          "answer": {
+            "ready": true
+          },
+          "expected": {
+            "ready": true
+          },
+          "first_input_tokens": 8939,
+          "measured_usage": {
+            "inputTokens": 8939,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8954,
+            "uncachedInputTokens": 8939
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 8939,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8954,
+            "uncachedInputTokens": 8939
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "elapsed_ms": 2890.0,
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "logs",
+          "answer_correct": true,
+          "answer": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "expected": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "first_input_tokens": 9068,
+          "measured_usage": {
+            "inputTokens": 70732,
+            "cachedInputTokens": 45824,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 424,
+            "reasoningOutputTokens": 151,
+            "totalTokens": 71156,
+            "uncachedInputTokens": 24908
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 79671,
+            "cachedInputTokens": 45824,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 439,
+            "reasoningOutputTokens": 151,
+            "totalTokens": 80110,
+            "uncachedInputTokens": 33847
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 350,
+            "output_utf8_bytes": 12467,
+            "by_tool": {
+              "cy_resources_read": 2,
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "elapsed_ms": 24078.0,
+          "model_responses": 7,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "services",
+          "answer_correct": true,
+          "answer": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "expected": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "first_input_tokens": 13230,
+          "measured_usage": {
+            "inputTokens": 69618,
+            "cachedInputTokens": 53248,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 217,
+            "reasoningOutputTokens": 38,
+            "totalTokens": 69835,
+            "uncachedInputTokens": 16370
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 149289,
+            "cachedInputTokens": 99072,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 656,
+            "reasoningOutputTokens": 189,
+            "totalTokens": 149945,
+            "uncachedInputTokens": 50217
+          },
+          "tool_statistics": {
+            "calls": 4,
+            "successes": 4,
+            "errors": 0,
+            "arguments_json_bytes": 247,
+            "output_utf8_bytes": 8071,
+            "by_tool": {
+              "cy_resources_read": 1,
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 1
+            }
+          },
+          "elapsed_ms": 12625.0,
+          "model_responses": 5,
+          "compactions": 0
+        }
+      ],
+      "catalogue_verified": true,
+      "model_received_all_five_tool_definitions": true,
+      "source_sha256": "8ed574a659b76dfa4fc4041f76eafdd516a8240c8b367c75fd7462cd3c3e89e8",
+      "all_tool_output_bytes": 20538,
+      "all_tool_calls": 10,
+      "resource_reads": 3
+    },
+    {
+      "mode": "grep2",
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "condition_respected": true,
+      "usage": {
+        "inputTokens": 100765,
+        "cachedInputTokens": 68096,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 326,
+        "reasoningOutputTokens": 33,
+        "totalTokens": 101091,
+        "uncachedInputTokens": 32669
+      },
+      "native_calls": {
+        "log_calls": 1,
+        "service_calls": 1
+      },
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "answer_correct": true,
+          "answer": {
+            "ready": true
+          },
+          "expected": {
+            "ready": true
+          },
+          "first_input_tokens": 8939,
+          "measured_usage": {
+            "inputTokens": 8939,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8954,
+            "uncachedInputTokens": 8939
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 8939,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 8954,
+            "uncachedInputTokens": 8939
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "elapsed_ms": 2937.0,
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "logs",
+          "answer_correct": true,
+          "answer": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "expected": {
+            "errors": [
+              {
+                "cause": "DNS_LOOKUP_FAILED",
+                "code": "NET-408",
+                "request": "req-G11"
+              },
+              {
+                "cause": "LOCK_CONFLICT",
+                "code": "DB-409",
+                "request": "req-G29"
+              }
+            ]
+          },
+          "first_input_tokens": 9068,
+          "measured_usage": {
+            "inputTokens": 47391,
+            "cachedInputTokens": 36224,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 175,
+            "reasoningOutputTokens": 19,
+            "totalTokens": 47566,
+            "uncachedInputTokens": 11167
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 56330,
+            "cachedInputTokens": 36224,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 190,
+            "reasoningOutputTokens": 19,
+            "totalTokens": 56520,
+            "uncachedInputTokens": 20106
+          },
+          "tool_statistics": {
+            "calls": 4,
+            "successes": 4,
+            "errors": 0,
+            "arguments_json_bytes": 168,
+            "output_utf8_bytes": 3558,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "elapsed_ms": 10719.0,
+          "model_responses": 5,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "services",
+          "answer_correct": true,
+          "answer": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "expected": {
+            "services": [
+              {
+                "id": "service-19",
+                "node": "worker-3"
+              },
+              {
+                "id": "service-7",
+                "node": "worker-3"
+              }
+            ]
+          },
+          "first_input_tokens": 10711,
+          "measured_usage": {
+            "inputTokens": 44435,
+            "cachedInputTokens": 31872,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 136,
+            "reasoningOutputTokens": 14,
+            "totalTokens": 44571,
+            "uncachedInputTokens": 12563
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 100765,
+            "cachedInputTokens": 68096,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 326,
+            "reasoningOutputTokens": 33,
+            "totalTokens": 101091,
+            "uncachedInputTokens": 32669
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 158,
+            "output_utf8_bytes": 3009,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 1
+            }
+          },
+          "elapsed_ms": 8297.0,
+          "model_responses": 4,
+          "compactions": 0
+        }
+      ],
+      "catalogue_verified": true,
+      "model_received_all_five_tool_definitions": true,
+      "source_sha256": "d9fd1d1416d9674f87a654fa7d0ae7a80e7d85d86aa5040fd0067554db3e2027",
+      "all_tool_output_bytes": 6567,
+      "all_tool_calls": 7,
+      "resource_reads": 0
+    }
+  ],
+  "probes": {
+    "dataset": {
+      "json_bytes": 4663,
+      "log_bytes": 6021,
+      "public_tools": 5
+    },
+    "conditions": {
+      "full": {
+        "logs": {
+          "output_utf8_bytes": 6103,
+          "all_answer_values_present": true,
+          "matches": null
+        },
+        "services": {
+          "output_utf8_bytes": 4663,
+          "all_answer_values_present": true,
+          "matches": null
+        }
+      },
+      "grep0": {
+        "logs": {
+          "output_utf8_bytes": 954,
+          "all_answer_values_present": false,
+          "matches": 2
+        },
+        "services": {
+          "output_utf8_bytes": 942,
+          "all_answer_values_present": false,
+          "matches": 2
+        }
+      },
+      "grep2": {
+        "logs": {
+          "output_utf8_bytes": 2767,
+          "all_answer_values_present": true,
+          "matches": 2
+        },
+        "services": {
+          "output_utf8_bytes": 2357,
+          "all_answer_values_present": true,
+          "matches": 2
+        }
+      }
+    },
+    "broad_ERROR_query": {
+      "matches": 4,
+      "actual_error_events": 2,
+      "false_positive_INFO_notes": 2
+    }
+  },
+  "usage_source": "rawResponse/completed.usage; unique (threadId,responseId); input+output, cached input included",
+  "limitations": [
+    "One conversation per condition; no confidence interval or monetary claim.",
+    "Retrieval mode is prescribed; this does not evaluate autonomous choice of grep.",
+    "Same five SDK tools plus common native scaffolding; initial context is not SDK-only cost.",
+    "Different prompts and native cache hits affect token totals; same two task datasets.",
+    "JSON probe checks value presence, not a universal proof of preserved record relationships."
+  ]
+}

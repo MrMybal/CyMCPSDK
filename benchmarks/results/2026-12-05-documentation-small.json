@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-05T12:58:27.951204+00:00",
+  "finished_utc": "2026-12-05T12:59:39.766989+00:00",
+  "protocol": "real CyDoc 0.2.0 + AI sidecar; four fresh agents, startup + two requests each; only index availability differs",
+  "success": true,
+  "runs": [
+    {
+      "mode": "plain",
+      "repeat": 1,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 115604,
+        "cachedInputTokens": 68480,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 347,
+        "reasoningOutputTokens": 26,
+        "totalTokens": 115951,
+        "uncachedInputTokens": 47124
+      },
+      "documentation_audit": {
+        "used_index": false,
+        "index_calls": 0,
+        "help_link_calls": 1,
+        "ai_fact_read_before_plan": true,
+        "cydoc_policy_read_before_plan": true,
+        "cydoc_preset_read_before_plan": true,
+        "document_reads": {
+          "ai": 1,
+          "cydoc-manifest": 1,
+          "cydoc-reader": 0
+        },
+        "document_bytes_read": 7215,
+        "document_reads_during_startup": 0,
+        "plan_attempts": 1,
+        "successful_plans": 1,
+        "tool_errors": 0,
+        "native_calls": [
+          {
+            "arguments": {},
+            "name": "help.documentation"
+          },
+          {
+            "arguments": {
+              "agent_profile": "cobalt-review",
+              "asset_id": "ASSET-7",
+              "bundle_format": "tar-zstd",
+              "compression_level": 7
+            },
+            "name": "exports.prepare_plan"
+          }
+        ]
+      },
+      "documentation_used": true,
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "264c98cfdf495af136011f933482bc5a1ec1fb24a6bcbb9e6221ac3c836d268b",
+      "catalogue_verified": true,
+      "source_sha256": "1d5c6de059822646537e4afd93fd62a43799895ddfa2e026de86f95204f973ac",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9047,
+          "measured_usage": {
+            "inputTokens": 9047,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9062,
+            "uncachedInputTokens": 9047
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9047,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9062,
+            "uncachedInputTokens": 9047
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "find_and_read",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9145,
+          "measured_usage": {
+            "inputTokens": 69332,
+            "cachedInputTokens": 56320,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 218,
+            "reasoningOutputTokens": 26,
+            "totalTokens": 69550,
+            "uncachedInputTokens": 13012
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 78379,
+            "cachedInputTokens": 56320,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 233,
+            "reasoningOutputTokens": 26,
+            "totalTokens": 78612,
+            "uncachedInputTokens": 22059
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 191,
+            "output_utf8_bytes": 10259,
+            "by_tool": {
+              "cy_resources_read": 2,
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "apply_documentation",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 12267,
+          "measured_usage": {
+            "inputTokens": 37225,
+            "cachedInputTokens": 12160,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 114,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 37339,
+            "uncachedInputTokens": 25065
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 115604,
+            "cachedInputTokens": 68480,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 347,
+            "reasoningOutputTokens": 26,
+            "totalTokens": 115951,
+            "uncachedInputTokens": 47124
+          },
+          "tool_statistics": {
+            "calls": 2,
+            "successes": 2,
+            "errors": 0,
+            "arguments_json_bytes": 178,
+            "output_utf8_bytes": 715,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1
+            }
+          },
+          "model_responses": 3,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 10974,
+      "all_tool_calls": 8
+    },
+    {
+      "mode": "index",
+      "repeat": 1,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 97841,
+        "cachedInputTokens": 44928,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 318,
+        "reasoningOutputTokens": 37,
+        "totalTokens": 98159,
+        "uncachedInputTokens": 52913
+      },
+      "documentation_audit": {
+        "used_index": true,
+        "index_calls": 1,
+        "help_link_calls": 0,
+        "ai_fact_read_before_plan": true,
+        "cydoc_policy_read_before_plan": true,
+        "cydoc_preset_read_before_plan": true,
+        "document_reads": {
+          "ai": 1,
+          "cydoc-manifest": 1,
+          "cydoc-reader": 0
+        },
+        "document_bytes_read": 7215,
+        "document_reads_during_startup": 0,
+        "plan_attempts": 1,
+        "successful_plans": 1,
+        "tool_errors": 0,
+        "native_calls": [
+          {
+            "arguments": {
+              "agent_profile": "cobalt-review",
+              "asset_id": "ASSET-7",
+              "bundle_format": "tar-zstd",
+              "compression_level": 7
+            },
+            "name": "exports.prepare_plan"
+          }
+        ]
+      },
+      "documentation_used": true,
+      "dynamic_tools_sha256": "4e2b9c808f8177dc8459a3d14562813e3ea99871d3f67bc854725bf0daf38504",
+      "native_catalogue_sha256": "264c98cfdf495af136011f933482bc5a1ec1fb24a6bcbb9e6221ac3c836d268b",
+      "catalogue_verified": true,
+      "source_sha256": "a7a24d9891c443d1410450950a8437263e2ea6da02bb1b1040d3db65effdd1fc",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9102,
+          "measured_usage": {
+            "inputTokens": 9102,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9117,
+            "uncachedInputTokens": 9102
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9102,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9117,
+            "uncachedInputTokens": 9102
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "find_and_read",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9200,
+          "measured_usage": {
+            "inputTokens": 40159,
+            "cachedInputTokens": 9088,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 165,
+            "reasoningOutputTokens": 37,
+            "totalTokens": 40324,
+            "uncachedInputTokens": 31071
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 49261,
+            "cachedInputTokens": 9088,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 180,
+            "reasoningOutputTokens": 37,
+            "totalTokens": 49441,
+            "uncachedInputTokens": 40173
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 105,
+            "output_utf8_bytes": 8936,
+            "by_tool": {
+              "cy_resources_read": 2,
+              "cy_tools_search": 1
+            }
+          },
+          "model_responses": 4,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "apply_documentation",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 11946,
+          "measured_usage": {
+            "inputTokens": 48580,
+            "cachedInputTokens": 35840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 138,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 48718,
+            "uncachedInputTokens": 12740
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 97841,
+            "cachedInputTokens": 44928,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 318,
+            "reasoningOutputTokens": 37,
+            "totalTokens": 98159,
+            "uncachedInputTokens": 52913
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 216,
+            "output_utf8_bytes": 1072,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 1
+            }
+          },
+          "model_responses": 4,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 10008,
+      "all_tool_calls": 6
+    },
+    {
+      "mode": "index",
+      "repeat": 2,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 97799,
+        "cachedInputTokens": 63616,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 305,
+        "reasoningOutputTokens": 28,
+        "totalTokens": 98104,
+        "uncachedInputTokens": 34183
+      },
+      "documentation_audit": {
+        "used_index": true,
+        "index_calls": 1,
+        "help_link_calls": 0,
+        "ai_fact_read_before_plan": true,
+        "cydoc_policy_read_before_plan": true,
+        "cydoc_preset_read_before_plan": true,
+        "document_reads": {
+          "ai": 1,
+          "cydoc-manifest": 1,
+          "cydoc-reader": 0
+        },
+        "document_bytes_read": 7215,
+        "document_reads_during_startup": 0,
+        "plan_attempts": 1,
+        "successful_plans": 1,
+        "tool_errors": 0,
+        "native_calls": [
+          {
+            "arguments": {
+              "agent_profile": "cobalt-review",
+              "asset_id": "ASSET-7",
+              "bundle_format": "tar-zstd",
+              "compression_level": 7
+            },
+            "name": "exports.prepare_plan"
+          }
+        ]
+      },
+      "documentation_used": true,
+      "dynamic_tools_sha256": "4e2b9c808f8177dc8459a3d14562813e3ea99871d3f67bc854725bf0daf38504",
+      "native_catalogue_sha256": "264c98cfdf495af136011f933482bc5a1ec1fb24a6bcbb9e6221ac3c836d268b",
+      "catalogue_verified": true,
+      "source_sha256": "7c420bfa74cb9458b72a808352b1f13f23bd84e60a9c3214a9eb2794803a34c3",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9102,
+          "measured_usage": {
+            "inputTokens": 9102,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9117,
+            "uncachedInputTokens": 9102
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9102,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9117,
+            "uncachedInputTokens": 9102
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "find_and_read",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9200,
+          "measured_usage": {
+            "inputTokens": 40159,
+            "cachedInputTokens": 27904,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 156,
+            "reasoningOutputTokens": 28,
+            "totalTokens": 40315,
+            "uncachedInputTokens": 12255
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 49261,
+            "cachedInputTokens": 27904,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 171,
+            "reasoningOutputTokens": 28,
+            "totalTokens": 49432,
+            "uncachedInputTokens": 21357
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 105,
+            "output_utf8_bytes": 8936,
+            "by_tool": {
+              "cy_resources_read": 2,
+              "cy_tools_search": 1
+            }
+          },
+          "model_responses": 4,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "apply_documentation",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 11937,
+          "measured_usage": {
+            "inputTokens": 48538,
+            "cachedInputTokens": 35712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 134,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 48672,
+            "uncachedInputTokens": 12826
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 97799,
+            "cachedInputTokens": 63616,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 305,
+            "reasoningOutputTokens": 28,
+            "totalTokens": 98104,
+            "uncachedInputTokens": 34183
+          },
+          "tool_statistics": {
+            "calls": 3,
+            "successes": 3,
+            "errors": 0,
+            "arguments_json_bytes": 201,
+            "output_utf8_bytes": 1072,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 1
+            }
+          },
+          "model_responses": 4,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 10008,
+      "all_tool_calls": 6
+    },
+    {
+      "mode": "plain",
+      "repeat": 2,
+      "model": "gpt-6.1-sol",
+      "success": true,
+      "usage": {
+        "inputTokens": 115554,
+        "cachedInputTokens": 71040,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 319,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 115873,
+        "uncachedInputTokens": 44514
+      },
+      "documentation_audit": {
+        "used_index": false,
+        "index_calls": 0,
+        "help_link_calls": 1,
+        "ai_fact_read_before_plan": true,
+        "cydoc_policy_read_before_plan": true,
+        "cydoc_preset_read_before_plan": true,
+        "document_reads": {
+          "ai": 1,
+          "cydoc-manifest": 1,
+          "cydoc-reader": 0
+        },
+        "document_bytes_read": 7215,
+        "document_reads_during_startup": 0,
+        "plan_attempts": 1,
+        "successful_plans": 1,
+        "tool_errors": 0,
+        "native_calls": [
+          {
+            "arguments": {},
+            "name": "help.documentation"
+          },
+          {
+            "arguments": {
+              "agent_profile": "cobalt-review",
+              "asset_id": "ASSET-7",
+              "bundle_format": "tar-zstd",
+              "compression_level": 7
+            },
+            "name": "exports.prepare_plan"
+          }
+        ]
+      },
+      "documentation_used": true,
+      "dynamic_tools_sha256": "3adbfabc621ae52056745ef2d43a2558b789960f05a1a98cd18f17759fc724b0",
+      "native_catalogue_sha256": "264c98cfdf495af136011f933482bc5a1ec1fb24a6bcbb9e6221ac3c836d268b",
+      "catalogue_verified": true,
+      "source_sha256": "da78683f09ce647679d3dfbdc28fb4efb6270535198c79a3a948620affb7f7aa",
+      "turns": [
+        {
+          "turn": 0,
+          "kind": "startup",
+          "expected": {
+            "ready": true
+          },
+          "answer": {
+            "ready": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9047,
+          "measured_usage": {
+            "inputTokens": 9047,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9062,
+            "uncachedInputTokens": 9047
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 9047,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 15,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 9062,
+            "uncachedInputTokens": 9047
+          },
+          "tool_statistics": {
+            "calls": 0,
+            "successes": 0,
+            "errors": 0,
+            "arguments_json_bytes": 0,
+            "output_utf8_bytes": 0,
+            "by_tool": {}
+          },
+          "model_responses": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 1,
+          "kind": "find_and_read",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "ai_uri": "app://docs/ai/DocAI.md",
+            "manual_uri": "app://docs/manual/Documentation.html#/en/overview",
+            "retention_days": 37
+          },
+          "answer_correct": true,
+          "first_input_tokens": 9145,
+          "measured_usage": {
+            "inputTokens": 69354,
+            "cachedInputTokens": 46720,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 190,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 69544,
+            "uncachedInputTokens": 22634
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 78401,
+            "cachedInputTokens": 46720,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 205,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 78606,
+            "uncachedInputTokens": 31681
+          },
+          "tool_statistics": {
+            "calls": 6,
+            "successes": 6,
+            "errors": 0,
+            "arguments_json_bytes": 191,
+            "output_utf8_bytes": 10259,
+            "by_tool": {
+              "cy_resources_read": 2,
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1,
+              "cy_tools_search": 2
+            }
+          },
+          "model_responses": 7,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "kind": "apply_documentation",
+          "expected": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer": {
+            "agent_profile": "cobalt-review",
+            "asset_id": "ASSET-7",
+            "bundle_format": "tar-zstd",
+            "compression_level": 7,
+            "valid": true
+          },
+          "answer_correct": true,
+          "first_input_tokens": 12243,
+          "measured_usage": {
+            "inputTokens": 37153,
+            "cachedInputTokens": 24320,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 114,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 37267,
+            "uncachedInputTokens": 12833
+          },
+          "measured_cumulative_usage": {
+            "inputTokens": 115554,
+            "cachedInputTokens": 71040,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 319,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 115873,
+            "uncachedInputTokens": 44514
+          },
+          "tool_statistics": {
+            "calls": 2,
+            "successes": 2,
+            "errors": 0,
+            "arguments_json_bytes": 178,
+            "output_utf8_bytes": 715,
+            "by_tool": {
+              "cy_tools_call": 1,
+              "cy_tools_describe": 1
+            }
+          },
+          "model_responses": 3,
+          "compactions": 0
+        }
+      ],
+      "all_tool_output_bytes": 10974,
+      "all_tool_calls": 8
+    }
+  ],
+  "cyDoc_provenance": {
+    "compiler": "CyDoc",
+    "version": "0.2.0",
+    "compiler_package_sha256": "f69c508e8e8e3cedac15b983a5326286ba891968e3356dbdd7768c1a1df35f13",
+    "generated_pages": 4,
+    "files_sha256": {
+      "Documentation/DocAI.md": "63c37871617d15f9b4afd8f2363db59718d24bdb53366182c98bb7ac31821277",
+      "Documentation/Documentation.html": "419215d2ac874bbcb67c98a1d366853e3a791d8f37b22d6d36c2c98f48ff4c1d",
+      "Documentation/DocData/data.js": "074b7dcff5f9cc5fff9ee35e3f88624fbbc26aebb3a9cbcef6a9a81a722c9164",
+      "Documentation/DocData/manifest.json": "654a6b1578d411e6666cc68d8e10fc3fce2772053d6833fa9b16b32fcc864af7",
+      "Documentation/DocData/translation-report.json": "d867ccef7af6bcf80f2f488b605d2267524591db0f50c8ac3b0a0624184dbb72",
+      "Documentation/DocData/viewer.css": "63cd6f0d036521886a9f3ba5475bee9de6a8c686a55c1fb5a0df7f818b55dbdf",
+      "Documentation/DocData/viewer.js": "a05b8b7768114bf515f21bac5b8960dd48c4aa0b2c8e46320cf55cecda1a83f5"
+    }
+  },
+  "identical_business_catalogues": true,
+  "usage_source": "rawResponse/completed.usage; unique (threadId,responseId); input+output, cached input included",
+  "limitations": [
+    "Two fresh agents per condition; indicative, no statistical or monetary claim.",
+    "Both modes have the same docs and ordinary help-link function; only the real index option is toggled.",
+    "Common prompts do not force index use; actual retrieval choices are audited.",
+    "CyDoc is read through its real generated manifest via an explicit host resource; HTML rendering is not tested.",
+    "Initial tokens include common native instructions/tools. Cache hits may vary."
+  ]
+}

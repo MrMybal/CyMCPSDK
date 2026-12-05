@@ -1,0 +1,10 @@
+mode,turn,kind,correct,first_input_tokens,turn_inputTokens,turn_cachedInputTokens,turn_cacheWriteInputTokens,turn_outputTokens,turn_reasoningOutputTokens,turn_totalTokens,turn_uncachedInputTokens,cumulative_inputTokens,cumulative_cachedInputTokens,cumulative_cacheWriteInputTokens,cumulative_outputTokens,cumulative_reasoningOutputTokens,cumulative_totalTokens,cumulative_uncachedInputTokens,tool_output_bytes,tool_calls,resource_reads,model_responses
+full,0,startup,True,8937,8937,0,0,15,0,8952,8937,8937,0,0,15,0,8952,8937,0,0,0,1
+full,1,logs,True,9041,47757,26880,0,141,0,47898,20877,56694,26880,0,156,0,56850,29814,6894,4,0,5
+full,2,services,True,11169,46439,33408,0,150,40,46589,13031,103133,60288,0,306,40,103439,42845,5315,3,0,4
+grep0,0,startup,True,8939,8939,0,0,15,0,8954,8939,8939,0,0,15,0,8954,8939,0,0,0,1
+grep0,1,logs,True,9068,70732,45824,0,424,151,71156,24908,79671,45824,0,439,151,80110,33847,12467,6,2,7
+grep0,2,services,True,13230,69618,53248,0,217,38,69835,16370,149289,99072,0,656,189,149945,50217,8071,4,1,5
+grep2,0,startup,True,8939,8939,0,0,15,0,8954,8939,8939,0,0,15,0,8954,8939,0,0,0,1
+grep2,1,logs,True,9068,47391,36224,0,175,19,47566,11167,56330,36224,0,190,19,56520,20106,3558,4,0,5
+grep2,2,services,True,10711,44435,31872,0,136,14,44571,12563,100765,68096,0,326,33,101091,32669,3009,3,0,4

@@ -17,10 +17,23 @@ directory with `DocData/`. The reader needs no Node.js, Python or HTTP server.
 - Large API/Codex tool registries use five discovery tools by default (threshold 32).
   Search, load a full schema, then call the original operation. Every operation remains
   accessible and its policy is always enforced. `deferred_tools=false` opts out.
+- cy_tools_search({view:"categories"}) lists groups with function counts and totals.
+  cy_tools_search({category:"inventory",query:"stock"}) filters tool summaries.
+  Groups use the prefix before the first dot; unprefixed names use general. Follow
+  nextCursor with the same view/category/query. See Docs/ToolDiscovery.md.
+- Optional ToolGatewayOptions.documentation enables view:"documentation" with
+  kind:"ai"/"app", metadata search and pagination. Links and bodies never enter
+  bootstrap definitions. Formats include CyDoc and custom labels. readable:true
+  means an authorized registered resource; file/web links are not fetched by the
+  SDK. See Docs/DocumentationIndex.md and examples/chat-documentation.json.
 - MCP resources use bounded manifests/chunks. Follow firstUri/nextUri; never assume
   a preview is the entire result or retry a mutation to recover an expired handle.
 - Resource grep is native. Optional FileSearch uses a separately supplied ripgrep
   executable and an explicit host-selected root; no workspace is exposed by default.
+- Gateway cy_tools_call accepts grep:{text,ignore_case?,limit?,context_lines?}.
+  It invokes once and returns filtered lines plus a private resource. Page with
+  cy_resources_grep using that uri and identical options; never replay a write.
+  Literal matching uses ASCII case folding. See Docs/ResultGrep.md in the checkout.
 - MCP client caches only read-only positive-TTL results, privately per client.
   Use clear_cache() after known external changes. Never cache tools/call results.
 

@@ -58,6 +58,7 @@ catalogue pour un choix explicite du modèle.
 | Cible CMake | Fonction |
 | --- | --- |
 | `CyMCP::Core` | Opérations typées, schémas, politiques de droits, annulation et workers |
+| `CyMCP::CodeMode` | Orchestration JavaScript embarquée optionnelle, sans exécutable auxiliaire |
 | `CyMCP::Platform` | Processus enfants avec arguments structurés et arrêt des processus possédés |
 | `CyMCP::Http` | HTTP(S), streaming et serveur JSON loopback authentifié |
 | `CyMCP::MCP` | Outils MCP par stdio et HTTP JSON local, serveur et client |
@@ -69,11 +70,22 @@ catalogue pour un choix explicite du modèle.
 
 Les politiques hôtes peuvent restreindre les opérations ou autoriser explicitement toutes les
 actions enregistrées. Les droits de l'agent natif restent distincts. Aucun runtime Python, CLI IA,
-moteur d'inférence, modèle, runtime CUDA ou pilote n'est embarqué. Android est reporté.
+moteur d'inférence, modèle, runtime CUDA ou pilote n'est embarqué. Sur Android,
+le support est limité à Core et au Code Mode embarqué.
+
+Activer `CYMCP_BUILD_CODE_MODE=ON` pour composer les appels d'outils dans une VM
+embarquée neuve sur Windows, Linux et Android. Le [guide Code Mode](Docs/CodeMode.md)
+présente l'API C++, la configuration Chat Lab et les limites d'exécution.
 
 Les gros catalogues utilisent la découverte à la demande en gardant toutes les commandes accessibles.
+La [découverte des catégories](Docs/ToolDiscovery.md) renvoie leurs nombres de fonctions
+et permet de parcourir uniquement la catégorie choisie.
+Un [index de documentation optionnel](Docs/DocumentationIndex.md) fournit à la demande
+les liens vers le guide IA et le manuel complet : CyDoc, Markdown, HTML, PDF et formats personnalisés.
 Ressources MCP, caches privés avec TTL et résultats par morceaux réduisent les échanges. Le grep
 natif et ripgrep optionnel sont décrits dans le [guide optimisation](Documentation/Documentation.html#/fr/optimization).
+Le [grep des résultats de commandes](Docs/ResultGrep.md) filtre directement les lignes
+renvoyées à l'agent, avec contexte et pagination, sans exécutable externe.
 
 ---
 
