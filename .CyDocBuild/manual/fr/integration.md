@@ -4,7 +4,7 @@ title: Intégrer la bibliothèque C++
 description: Lier uniquement les modules nécessaires et déporter les fournisseurs hors du thread UI.
 section: Développer avec le SDK
 order: 20
-sourceRevision: 6
+sourceRevision: 7
 previous:
 next: operations#registry
 ---
@@ -28,10 +28,9 @@ et le dépôt CyUI complet, avec son hôte d’exemple portable. Depuis une sess
 personnalisée. Le script compile, teste et prépare une archive locale de l’application. SDL3 reste
 limité à l’exemple ; la bibliothèque `CyMCP::ChatUI` conserve le backend de rendu de l’application hôte.
 
-Le transport HTTP peut se compiler sur Android avec libcurl compilée par le NDK pour l’ABI choisie.
-HTTPS nécessite aussi un backend TLS et un ensemble de certificats de confiance configuré pour ce build.
-Le SDK nécessite une bibliothèque standard C++20 qui fournit `std::jthread` et `std::stop_token`.
-L’intégration Android complète, y compris les fournisseurs CLI natifs, reste reportée.
+Le périmètre Android validé comprend Core et Code Mode embarqué optionnel avec le NDK.
+Désactiver HTTP, Platform, MCP, AI, Local et les exemples pour cet hôte minimal.
+L'intégration Android complète et les CLI natifs demandent encore une adaptation hôte.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -47,7 +46,7 @@ avec TLS et renseigner `CURL_ROOT` avant de relancer la configuration.
 Un hôte qui consomme l'installation utilise les cibles exportées :
 
 ```cmake
-find_package(CyMCPSDK 0.5 CONFIG REQUIRED)
+find_package(CyMCPSDK 0.8 CONFIG REQUIRED)
 target_link_libraries(my_app PRIVATE CyMCP::Core CyMCP::MCP CyMCP::AI)
 ```
 

@@ -4,7 +4,7 @@ title: Outils à la demande, ressources et grep
 description: Garder toutes les commandes accessibles en réduisant les catalogues et les résultats transmis.
 section: Développer avec le SDK
 order: 24
-sourceRevision: 3
+sourceRevision: 4
 parent: integration
 previous: local-engines#service
 next: runtime-options#options
@@ -54,6 +54,80 @@ pour désactiver). Une passerelle explicite fonctionne avec tout transport accep
 Les autres agents natifs gardent leur configuration MCP ; aucune injection CLI non supportée
 n'est simulée.
 
+## Parcourir les catégories {#categories}
+
+Appeler `cy_tools_search({"view":"categories"})` pour obtenir les noms et nombres
+de fonctions, ainsi que `total_categories` et `total_functions`. Suivre `nextCursor`
+avec les mêmes filtres. `category:"inventory"` liste uniquement les fonctions de
+cette catégorie ; `query` filtre aussi leurs noms et descriptions.
+
+La catégorie est le préfixe avant le premier point : `inventory.stock.get` rejoint
+`inventory`. Les noms sans préfixe non vide rejoignent `general`. Les filtres sont
+exacts et respectent la casse. Les comptes suivent les changements du registre et
+décrivent les fonctions enregistrées, pas leur autorisation d'exécution.
+
+## Composer les appels avec Code Mode embarqué {#code-mode}
+
+Activer `CYMCP_BUILD_CODE_MODE=ON` et lier `CyMCP::CodeMode`. Fournir un
+`CodeModeGateway` au fournisseur ou serveur MCP à la place du gateway ordinaire.
+Il ajoute `cy_tools_execute({code,input?})` aux cinq outils de découverte.
+QuickJS-NG est compilé dans l'application : aucun Node.js, shell ou exécutable
+JavaScript auxiliaire à installer. Core et Code Mode fonctionnent sous Windows,
+Linux et Android.
+
+```js
+const schema = tools.describe('get_counter');
+const current = await tools.call('get_counter', {});
+return {value: current.value};
+```
+
+Le corps de fonction async dispose de `input`, `tools.search`, `tools.describe`,
+`await tools.call`, `resources.read` et `resources.grep`. Seuls sa valeur retournée
+et le nombre d'appels terminés arrivent au client. Un résultat final volumineux
+devient une ressource privée. Le Registry conserve ses contrôles de droits et schémas.
+
+Chaque appel crée une VM neuve. Limites par défaut : 64 Mio de mémoire VM,
+256 Kio de pile, cinq secondes actives JavaScript/pont natif, 1 Mio de source et
+16 Mio par transfert JSON. Les handlers natifs coopèrent à l'annulation ; un handler
+bloqué ne peut pas être interrompu de force. Aucun système de fichiers, réseau ou
+chargeur de modules implicite n'est fourni. Il s'agit d'une isolation de capacités
+dans l'hôte, pas d'un processus système séparé.
+
+Pour Codex app-server, activer `app_commands.code_mode` et `attach_to_ai`.
+Pour un autre CLI pris en charge, activer `code_mode` et le `mcp` local, laisser
+`attach_to_ai` faux puis connecter le MCP natif du CLI à l'application.
+Le CLI appelle `cy_tools_execute` ; l'application l'exécute. L'injection directe
+d'outils dépend du transport. Les fournisseurs API peuvent recevoir le même gateway.
+
+## Proposer les liens de documentation à la demande {#documentation}
+
+Renseigner en option `ToolGatewayOptions.documentation`, ou
+`CodeModeOptions.gateway.documentation`, avec des `DocumentationLink`.
+Chaque entrée fournit `id`, `title`, `uri`, `kind` (`ai` ou `app`) et un
+`format` choisi par l'hôte ; MIME, description, langue et version sont optionnels.
+Une liste vide désactive cette fonction et conserve le schéma initial d'origine.
+
+```json
+{"view":"documentation","kind":"ai"}
+```
+
+Passer ces arguments à `cy_tools_search`, ou à `tools.search` dans Code Mode.
+La réponse contient `documentation` paginée, `total_documents` et `revision`.
+Conserver kind/query à chaque curseur. La recherche porte sur les métadonnées,
+jamais les contenus. Les outils initiaux ne contiennent ni liens ni documents.
+
+Routes CyDoc, Markdown, HTML, PDF, OpenAPI et formats personnalisés sont acceptés
+comme liens typés. L'index ne les interprète ni ne les télécharge. `readable:true`
+indique une ressource enregistrée et autorisée : la lire explicitement avec
+`cy_resources_read`. Les autres URL demandent un lecteur côté client. Pour l'IA
+hors ligne, l'hôte peut exposer du texte ou un export CyDoc structuré comme ressource.
+
+Chat Lab accepte `app_commands.documentation` avec `enabled:true` et `entries`.
+Chaque entrée fournit `id`, `title`, `uri`, `kind`, `format`, puis éventuellement
+`mimeType`, `description`, `language` et `version`. L'index activé sélectionne le
+gateway de découverte même si `deferred_tools` est faux. `enabled:false` le désactive.
+Les chemins d'illustration du fichier `chat-documentation.json` sont à remplacer.
+
 ## Lire uniquement les données nécessaires {#resources}
 
 `ResourceRegistry` appartient à `CyMCP::Core` et fonctionne sans MCP ni HTTP. Une `Resource`
@@ -100,10 +174,33 @@ les accès, défauts de cache et octets conservés.
 
 ## Recherche texte rapide {#grep}
 
-cy_resources_grep parcourt les instantanés texte par morceaux : recherche littérale, ignore_case
-ASCII facultatif, numéros de ligne, positions en octets et liens readUri. Une page contient au plus
-50 lignes correspondantes. Continuer avec les mêmes text/ignore_case et nextCursor. Le binaire
-et les ressources refusées par la politique sont exclus. Aucun parcours du système de fichiers.
+Le `cy_resources_grep` natif parcourt les textes enregistrés avec recherche littérale
+et repli ASCII optionnel. `uri` sélectionne un instantané public ou votre résultat
+privé conservé ; sans ce champ, seules les ressources publiques sont parcourues.
+Les résultats donnent lignes, offsets en octets et `readUri`. `limit` accepte 1 à
+100 correspondances par page, 50 par défaut ; `context_lines` accepte 0 à 5 lignes,
+0 par défaut. Les extraits sont bornés à 512 octets UTF-8.
+Conserver les options et passer `cursor:nextCursor` pour continuer. Les binaires
+sont ignorés en recherche globale et refusés s'ils sont sélectionnés explicitement.
+Aucun système de fichiers n'est parcouru.
+
+## Filtrer un résultat avant sa réception {#result-grep}
+
+```json
+{"name":"diagnostics.get_logs","arguments":{},"grep":{"text":"ERROR","context_lines":2}}
+```
+
+Passer cet objet à `cy_tools_call`. La commande s'exécute une fois, puis son
+résultat est conservé en privé et recherché avant l'envoi des lignes à l'agent.
+Les chaînes sont parcourues en texte brut ; les autres résultats sont du JSON
+indenté. Paginer avec `cy_resources_grep`, le `resource.uri` retourné et les mêmes
+options, sans rappeler la commande. Le résultat complet reste disponible jusqu'à
+expiration. Si la rétention ou le filtre échoue après exécution, `ResultFilterFailed`
+signale que la commande s'est déjà terminée. Ne pas répéter une écriture pour relire son résultat.
+
+Dans Code Mode : `await tools.call(name,args,{grep:{text:'ERROR',context_lines:2}})`.
+Le filtre s'applique avant la limite de transfert de la VM. Ajouter du contexte
+quand les valeurs utiles sont voisines ; un extrait ne préserve pas toutes les relations JSON.
 
 Pour les fichiers, CyMCP::Platform propose un adaptateur **ripgrep** optionnel :
 

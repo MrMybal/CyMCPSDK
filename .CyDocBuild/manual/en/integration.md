@@ -4,7 +4,7 @@ title: Integrate the C++ library
 description: Link only the modules your host needs and keep provider work outside its UI thread.
 section: Develop with the SDK
 order: 20
-revision: 6
+revision: 7
 previous:
 next: operations#registry
 ---
@@ -27,10 +27,9 @@ checkout, including its portable example host. From a graphical session, run
 The script builds, tests and prepares a local application archive. SDL3 is confined to the example;
 the `CyMCP::ChatUI` library continues to use the host application's rendering backend.
 
-Android can build the HTTP transport with an NDK-built libcurl for the selected ABI.
-HTTPS also requires a TLS backend and a trusted CA bundle configured for that build.
-The SDK needs a C++20 standard library with `std::jthread` and `std::stop_token`.
-The complete Android application integration, including native CLI providers, remains deferred.
+The validated Android scope is Core and optional embedded Code Mode with an NDK build.
+Disable HTTP, Platform, MCP, AI, Local and examples for that minimal host. Full Android
+application and native CLI integration remain host-specific work.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -46,13 +45,15 @@ set `CURL_ROOT` before configuring again.
 An installed host uses the exported targets:
 
 ```cmake
-find_package(CyMCPSDK 0.5 CONFIG REQUIRED)
+find_package(CyMCPSDK 0.8 CONFIG REQUIRED)
 target_link_libraries(my_app PRIVATE CyMCP::Core CyMCP::MCP CyMCP::AI)
 ```
 
 Alternatively use `add_subdirectory(external/CyMCPSDK)`. Disable unneeded modules with
 `CYMCP_BUILD_HTTP`, `CYMCP_BUILD_PLATFORM`, `CYMCP_BUILD_MCP`, `CYMCP_BUILD_AI` and
 `CYMCP_BUILD_LOCAL`; CMake checks dependencies. `core-only` builds the operation core.
+`CYMCP_BUILD_CODE_MODE=ON` adds the embedded orchestration target; see
+[Code Mode](doc:optimization#code-mode).
 
 ## Trace the SDK and application {#tracing}
 

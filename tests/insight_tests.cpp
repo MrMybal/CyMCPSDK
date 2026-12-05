@@ -1,6 +1,10 @@
 #include "test.hpp"
 #include <cymcp/insight.hpp>
 #include <cymcp/performance.hpp>
+#include <cymcp/resources.hpp>
+#ifdef CYMCP_HAS_CODE_MODE
+#include <cymcp/code_mode.hpp>
+#endif
 #if CYMCP_INSIGHT_ENABLED
 #include <CyInsightLib/Trace.hpp>
 #include <set>
@@ -78,6 +82,33 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
                       "Tracing preserves results");
                 expect_error("UnknownOperation",
                              [&] { registry.invoke("private_unknown", input); });
+                auto tools = std::make_shared<cymcp::Registry>(cymcp::Policy::allow_all());
+                tools->add({"private_operation_name",
+                            "",
+                            {{"type", "object"}},
+                            {{"type", "object"}},
+                            true,
+                            [](const auto& args, const auto&) { return args; }});
+                cymcp::ToolGatewayOptions options;
+                cymcp::DocumentationLink guide;
+                guide.id = "ai";
+                guide.title = "CYMCP_PRIVATE_PAYLOAD";
+                guide.uri = "app://private-documentation";
+                guide.kind = "ai";
+                options.documentation.push_back(guide);
+                cymcp::ToolGateway gateway(tools, options);
+                gateway.tools()->invoke("cy_tools_search", {{"view", "categories"}});
+                gateway.tools()->invoke("cy_tools_search",
+                                        {{"view", "documentation"}, {"query", "PRIVATE"}});
+                check(gateway.tools()->invoke("cy_tools_call", {{"name", "private_operation_name"},
+                                                                {"arguments", input}}) == input,
+                      "Discovery and documentation tracing preserves native results");
+#ifdef CYMCP_HAS_CODE_MODE
+                cymcp::CodeModeGateway code(tools);
+                check(code.execute("return await tools.call('private_operation_name',input);",
+                                   input)["result"] == input,
+                      "Embedded Code Mode shares the host's tracing session");
+#endif
                 std::promise<cymcp::Json> completed;
                 auto result = completed.get_future();
                 {
@@ -108,8 +139,15 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
               "Complete capture with no lost records");
         check_scope_integrity(summary);
         for (const auto* site :
-             {"CyMCP.Test/Application", "CyMCP.Core/Registry::invoke", "CyMCP.Core/Executor::work"})
+             {"CyMCP.Test/Application", "CyMCP.Core/Registry::invoke", "CyMCP.Core/Executor::work",
+              "CyMCP.Core/ToolGateway::search", "CyMCP.Core/ToolGateway::documentation_page",
+              "CyMCP.Core/ToolGateway::invoke"})
             check(visitor.sites.contains(site), site);
+#ifdef CYMCP_HAS_CODE_MODE
+        check(visitor.sites.contains("CyMCP.CodeMode/execute") &&
+                  visitor.sites.contains("CyMCP.CodeMode/tools.call"),
+              "Code Mode execution and native bridge scopes are captured without script contents");
+#endif
         check(visitor.threads.size() >= 2, "Application and worker share one runtime");
         check(visitor.frame && visitor.log && visitor.counter && visitor.value,
               "Frame, diagnostics and numeric metrics captured");

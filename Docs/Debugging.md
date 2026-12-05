@@ -24,6 +24,12 @@ indépendante de Debug/Release et s'applique à toutes les configurations. CMake
 réutilise une cible `CyInsightLib::CyInsightLib` fournie par l'hôte ou un package
 `find_package(CyInsightLib 0.1.1 CONFIG)`. Sinon, FetchContent récupère la révision
 publiée `bc844721f2c1be0d037cc506be4f7d0d921329a4` de CyInsightLib 0.1.1.
+
+Cette révision est toujours la dernière publiée vérifiée pour la version 0.8.0 du
+SDK. Les portées du gateway couvrent aussi la recherche de catégories, l'index
+documentaire et l'invocation ; Code Mode trace son exécution et son pont natif.
+Les noms sont statiques : les scripts, liens, requêtes et contenus documentaires
+ne sont pas ajoutés aux captures.
 Le runtime partagé évite les sessions séparées dans les DLL/plugins.
 
 Pour compiler hors ligne avec une copie locale, y compris ses changements non

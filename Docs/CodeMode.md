@@ -97,7 +97,30 @@ Compiler avec `CYMCP_BUILD_CODE_MODE=ON`, puis dans la configuration :
 y compris quand `deferred_tools` est aussi activé. Par défaut, il est désactivé.
 L'activer avec un binaire compilé sans le module produit une erreur explicite.
 
-## Limites et comportement
+## CLI and API connections
+
+Le moteur embarqué est indépendant du transport utilisé par l'agent. Le SDK doit
+être compilé avec `CYMCP_BUILD_CODE_MODE=ON` ; le client appelle `cy_tools_execute`
+et l'application exécute son corps JavaScript avec les mêmes politiques hôtes.
+
+| Connexion | Configuration Chat Lab | Passage des outils |
+| --- | --- | --- |
+| Codex `app-server` | `code_mode:true`, `attach_to_ai:true` | Outils dynamiques fournis par le SDK |
+| API avec appels d'outils | `code_mode:true`, `attach_to_ai:true` | Gateway fourni au transport API |
+| CLI avec MCP natif | `code_mode:true`, `mcp:true`, `attach_to_ai:false` | Connexion MCP configurée dans le CLI |
+
+Pour un CLI externe, ajouter l'adresse locale `/mcp` de l'application à sa
+configuration MCP et les identifiants requis par le profil d'accès choisi.
+Les détails de configuration restent ceux du CLI et de sa version. L'attachement
+direct n'est pas implémenté par tous les adaptateurs, notamment `codex-exec`,
+Claude Code et les agents ACP ; ils utilisent leur configuration MCP native.
+Un refus `Unsupported` n'active pas une autre route automatiquement.
+
+Le CLI n'installe aucun runtime JavaScript supplémentaire. Seule la capacité
+`cy_tools_execute` du gateway est nécessaire. Le Code Mode interne éventuel du
+client est distinct de celui embarqué dans CyMCPSDK.
+
+## Limites d'exécution
 
 Une nouvelle VM est créée par exécution, avec par défaut 64 Mio de mémoire,
 256 Kio de pile, 5 secondes de temps actif JavaScript/pont natif, 1 Mio de source,
@@ -130,8 +153,8 @@ shell, `require`, API Node ou chargeur de module n'est fourni.
 | Cible | Validation |
 | --- | --- |
 | Windows x64, MSVC 19.40 | SDK complet avec CyInsightLib, Code Mode, MCP et Chat Lab ; consommateur du SDK installé |
-| Linux x64, Ubuntu 24.04 sous WSL, GCC 13 | Cinq suites Core/ressources/Code Mode ; Code Mode en Debug avec AddressSanitizer et détection de fuites |
-| Android ARM64, NDK 27.2, cible API 26 | Cinq suites exécutées sur un Quest 3 sous Android 14 / API 34 |
+| Linux x64, Ubuntu 24.04 sous WSL, GCC 13 | Six suites Core/ressources/documentation/Code Mode ; validation antérieure en Debug avec AddressSanitizer |
+| Android ARM64, NDK 27.2, cible API 26 | Six suites Core/ressources/documentation/Code Mode sur Quest 3 sous Android 14 / API 34 |
 
 Les tests couvrent les appels asynchrones, la politique d'accès et les schémas,
 les ressources privées, les limites de mémoire/pile/temps, les microtâches,

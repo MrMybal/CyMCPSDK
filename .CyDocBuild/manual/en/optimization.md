@@ -4,7 +4,7 @@ title: On-demand tools, resources and grep
 description: Keep every app command accessible while reducing catalogue and result traffic.
 section: Develop with the SDK
 order: 24
-revision: 3
+revision: 4
 parent: integration
 previous: local-engines#service
 next: runtime-options#options
@@ -53,6 +53,78 @@ keeps full definitions. Typed options expose `tool_discovery_threshold` (`size_t
 An explicitly created gateway works with any tool-capable transport. Other native agents retain
 their native MCP configuration; the SDK does not invent unsupported CLI tool injection.
 
+## Browse categories {#categories}
+
+Call `cy_tools_search({"view":"categories"})` for category names and function
+counts, plus `total_categories` and `total_functions`. Follow `nextCursor` with
+the same filters. `category:"inventory"` lists just that category's function
+summaries; `query` additionally filters names and descriptions.
+
+Categories use the prefix before the first dot: `inventory.stock.get` belongs
+to `inventory`. Names without a nonempty prefix belong to `general`. Category
+filters are exact and preserve case. Counts refresh after registry changes and
+describe registered functions, not permission to execute them.
+
+## Compose calls with embedded Code Mode {#code-mode}
+
+Enable `CYMCP_BUILD_CODE_MODE=ON` and link `CyMCP::CodeMode`. Pass a
+`CodeModeGateway` to the provider or MCP server instead of the ordinary gateway.
+It adds `cy_tools_execute({code,input?})` to the five discovery tools. QuickJS-NG
+is compiled into the application; there is no Node.js, shell or JavaScript helper
+executable to install. Core and Code Mode run on Windows, Linux and Android.
+
+```js
+const schema = tools.describe('get_counter');
+const current = await tools.call('get_counter', {});
+return {value: current.value};
+```
+
+The async function body has `input`, `tools.search`, `tools.describe`,
+`await tools.call`, `resources.read` and `resources.grep`. Only its returned value
+and completed-call count reach the client. A large final result becomes a private
+resource. The original Registry still checks permissions and schemas.
+
+Each call gets a fresh VM. Default guards are 64 MiB of VM memory, 256 KiB stack,
+five seconds of active JavaScript/bridge time, 1 MiB source and 16 MiB per JSON
+transfer. Native handlers cooperate with cancellation; a blocked native handler
+cannot be forcibly stopped. There is no ambient filesystem, network or module
+loader. This isolates capabilities inside the host, not a separate OS process.
+
+For Codex app-server, enable `app_commands.code_mode` and `attach_to_ai`.
+For another supported CLI, enable `code_mode` and local `mcp`, leave
+`attach_to_ai` false, then configure the CLI's native MCP connection to the app.
+The CLI calls `cy_tools_execute`; the application runs it. Direct tool injection
+is available only on supported transports. API providers can receive the same gateway.
+
+## Offer documentation links on demand {#documentation}
+
+Optionally fill `ToolGatewayOptions.documentation`, or
+`CodeModeOptions.gateway.documentation`, with `DocumentationLink` entries.
+Each entry has `id`, `title`, `uri`, `kind` (`ai` or `app`) and a host-defined
+`format`; MIME type, description, language and version are optional.
+An empty list disables this feature and keeps the original startup schema.
+
+```json
+{"view":"documentation","kind":"ai"}
+```
+
+Pass these arguments to `cy_tools_search`, or to `tools.search` in Code Mode.
+The response contains paged `documentation`, `total_documents` and `revision`.
+Use the same kind/query with each cursor. Queries search metadata, never document
+bodies. Links and bodies are absent from initial tool definitions.
+
+CyDoc reader routes, Markdown, HTML, PDF, OpenAPI and custom formats are supported
+as typed links. The index does not parse or fetch these formats. `readable:true`
+means the URI is an authorized registered resource: explicitly read it with
+`cy_resources_read`. Other URLs require a client reader. For offline AI reading,
+the host can expose text or a machine-readable CyDoc export as a resource.
+
+Chat Lab accepts `app_commands.documentation` with `enabled:true` and `entries`.
+Each entry uses `id`, `title`, `uri`, `kind` and `format`, plus optional `mimeType`,
+`description`, `language` and `version`. The enabled index selects the discovery
+gateway even when `deferred_tools` is false. Use `enabled:false` to disable it.
+The supplied `chat-documentation.json` has illustrative file paths to replace.
+
 ## Read only the data needed {#resources}
 
 `ResourceRegistry` belongs to `CyMCP::Core`; it also works without MCP or HTTP. Register a
@@ -98,10 +170,31 @@ clears it, without retrying the operation. `cache_stats()` reports hits, misses 
 
 ## Fast text search {#grep}
 
-Native cy_resources_grep scans registered text snapshots incrementally, with literal matching,
-optional ASCII ignore-case, line numbers, byte offsets and readUri links. It returns at most 50
-matching lines per page. Continue with the same text/ignore_case and nextCursor. Binary resources
-and resources denied by policy are excluded. This does not traverse the filesystem.
+Native `cy_resources_grep` scans registered text incrementally with literal matching and
+optional ASCII ignore-case. Set `uri` to search one public snapshot or your private
+retained result; omitting it searches public resources only. Results include line
+numbers, byte offsets and `readUri`. `limit` is 1–100 matches per page, default 50;
+`context_lines` is 0–5, default 0. Excerpts are bounded to 512 UTF-8 bytes.
+Continue with the same options and `cursor:nextCursor`. Binary resources are skipped
+in a global search and rejected when selected explicitly. No filesystem is traversed.
+
+## Filter a command result before receiving it {#result-grep}
+
+```json
+{"name":"diagnostics.get_logs","arguments":{},"grep":{"text":"ERROR","context_lines":2}}
+```
+
+Pass this object to `cy_tools_call`. The command runs once, then its result is
+retained privately and searched before sending matching lines to the agent.
+Strings are searched as raw text; other results use indented JSON. Page through
+`cy_resources_grep` with the returned `resource.uri` and the same options, not by
+calling the command again. The full retained result remains available until expiry.
+If retention/filtering fails after execution, `ResultFilterFailed` reports that the
+command already completed. Do not retry a write to recover its output.
+
+In Code Mode, use `await tools.call(name,args,{grep:{text:'ERROR',context_lines:2}})`.
+Filtering happens before the VM transfer guard. Include context when relevant values
+are on neighboring lines; an excerpt does not preserve arbitrary JSON relationships.
 
 For workspace files, `CyMCP::Platform` offers an optional **ripgrep** adapter:
 

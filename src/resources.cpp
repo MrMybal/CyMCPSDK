@@ -904,6 +904,7 @@ struct ToolGateway::Impl {
     }
     Json documentation_page(const Json& args, const CallContext& ctx,
                             const std::string& query) const {
+        CYMCP_INSIGHT_SCOPE("CyMCP.Core/ToolGateway::documentation_page");
         const auto kind = args.value("kind", std::string());
         if (documentation.empty() || args.contains("category") ||
             (args.contains("kind") && kind != "ai" && kind != "app"))
@@ -943,6 +944,7 @@ struct ToolGateway::Impl {
         return result;
     }
     Json search(const Json& args, const CallContext& ctx) {
+        CYMCP_INSIGHT_SCOPE("CyMCP.Core/ToolGateway::search");
         ctx.cancellation.check();
         const auto query = lower(args.value("query", std::string()));
         const auto view = args.value("view", std::string("tools"));
@@ -1045,6 +1047,7 @@ struct ToolGateway::Impl {
         return result;
     }
     Json invoke(const Json& args, const CallContext& context) {
+        CYMCP_INSIGHT_SCOPE("CyMCP.Core/ToolGateway::invoke");
         // Validate the filter before invoking a potentially side-effecting operation.
         ResourceGrepOptions query;
         if (args.contains("grep"))

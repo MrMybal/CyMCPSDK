@@ -4,7 +4,7 @@ title: Démarrer Chat Lab
 description: Ouvrir l’exemple Windows et envoyer un message de démonstration locale avant de choisir un fournisseur IA.
 section: Commencer
 order: 1
-sourceRevision: 6
+sourceRevision: 7
 parent: overview
 previous: overview#workflows
 next: chat-lab#connect
@@ -15,7 +15,7 @@ next: chat-lab#connect
 **Objectif :** envoyer un message à la démonstration locale, puis connecter votre fournisseur.
 La démonstration ne demande ni compte IA, ni modèle, ni connexion réseau.
 
-Sous Windows 10/11 x64, extraire le [ZIP publié de Chat Lab 0.7.6](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.7.6/CyMCPSDK-ChatLab-0.7.6-windows-x64.zip)
+Sous Windows 10/11 x64, extraire le [ZIP publié de Chat Lab 0.8.0](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.8.0/CyMCPSDK-ChatLab-0.8.0-windows-x64.zip)
 en entier et lancer `cymcp_chat_app.exe`.
 Garder `Documentation/`, `configs/`, `licenses/`, `LICENSE` et `THIRD_PARTY_NOTICES.md`
 à côté de l'exécutable. Installer le runtime Microsoft Visual C++ 2015–2022 x64 si nécessaire.

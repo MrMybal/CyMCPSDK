@@ -11,8 +11,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de la bibliothèque</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.7.6</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyMCPSDK/releases/tag/v0.7.6"><sub>Télécharger Chat Lab · Windows x64</sub></a></p>
+      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.8.0</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyMCPSDK/releases/tag/v0.8.0"><sub>Télécharger Chat Lab · Windows x64</sub></a></p>
     </td>
   </tr>
 </table>
@@ -23,7 +23,7 @@ Une bibliothèque C++20 modulaire pour les développeurs qui veulent permettre a
 d'utiliser leur app, intégrer des conversations et accéder aux outils d'autres applications.
 Elle fournit des transports SDK/MCP natifs et un panneau de tchat Markdown CyUI optionnel.
 
-> **EN DÉVELOPPEMENT · 0.7.6**
+> **EN DÉVELOPPEMENT · 0.8.0**
 >
 > L'exemple de tchat Windows est disponible en ZIP portable. L'exemple Linux en fenêtre se compile
 > localement avec SDL3 ; le paquetage macOS et l'installation des dépendances restent en cours.
@@ -77,6 +77,13 @@ Activer `CYMCP_BUILD_CODE_MODE=ON` pour composer les appels d'outils dans une VM
 embarquée neuve sur Windows, Linux et Android. Le [guide Code Mode](Docs/CodeMode.md)
 présente l'API C++, la configuration Chat Lab et les limites d'exécution.
 
+Pour **Codex app-server**, activer `app_commands.code_mode` et `attach_to_ai`.
+Pour un autre **CLI compatible MCP**, activer `code_mode` et `mcp`, laisser
+l'attachement direct désactivé et connecter le CLI au MCP de l'application.
+L'hôte exécute `cy_tools_execute` ; les capacités du transport CLI restent distinctes.
+Voir les [connexions CLI/API](Docs/CodeMode.md#cli-and-api-connections) et les
+[exemples de configuration](examples/chat-code-mode.json).
+
 Les gros catalogues utilisent la découverte à la demande en gardant toutes les commandes accessibles.
 La [découverte des catégories](Docs/ToolDiscovery.md) renvoie leurs nombres de fonctions
 et permet de parcourir uniquement la catégorie choisie.
@@ -91,7 +98,7 @@ renvoyées à l'agent, avec contexte et pagination, sans exécutable externe.
 
 ## Installation
 
-Télécharger [Chat Lab 0.7.6 pour Windows x64](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.7.6/CyMCPSDK-ChatLab-0.7.6-windows-x64.zip).
+Télécharger [Chat Lab 0.8.0 pour Windows x64](https://github.com/MrMybal/CyMCPSDK/releases/download/v0.8.0/CyMCPSDK-ChatLab-0.8.0-windows-x64.zip).
 La release contient l'exemple de tchat. Compiler le SDK C++ depuis les sources pour l'intégrer dans votre app.
 Pour Chat Lab : Windows 10/11 x64, runtime Microsoft Visual C++ 2015–2022 x64 et DX11
 (repli WARP disponible). Garder `Documentation/`, `licenses/` et les notices à côté de l'exécutable.

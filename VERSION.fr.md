@@ -2,6 +2,24 @@
 
 [English](VERSION.md) · [Manuel](Documentation/Documentation.html#/fr/overview)
 
+## 0.8.0 — Code Mode embarqué et découverte ciblée
+
+- Ajouter `CyMCP::CodeMode` en option : QuickJS-NG est lié dans l'application ;
+  composer les appels dans une VM neuve sur Windows, Linux et Android sans processus auxiliaire.
+- Découvrir les catégories de l'API avec leurs nombres exacts de fonctions et
+  parcourir uniquement la catégorie choisie.
+- Filtrer les résultats avec le grep littéral natif, son contexte et sa pagination
+  sur le résultat conservé, sans réexécuter la commande.
+- Publier en option les liens du guide IA et du manuel complet, dont CyDoc et
+  d'autres formats, à la demande et sans documentation dans les outils initiaux.
+- Utiliser Code Mode via les outils dynamiques Codex ou le MCP natif d'un CLI.
+  Conserver les politiques, schémas, annulations et contrôles de propriété d'origine.
+- Étendre les traces partagées CyInsightLib 0.1.1 à la découverte, la documentation,
+  l'invocation et au pont embarqué, avec des noms statiques sans contenu applicatif.
+- Actualiser le manuel hors ligne anglais/français et les exemples d'intégration.
+  La release Windows contient uniquement Chat Lab, son manuel, ses configurations
+  et les licences. Compiler le SDK depuis les sources ; fournir les agents et modèles séparément.
+
 ## 0.7.6 — Traces CyInsightLib partagées
 
 - Instrumenter les modules du SDK et les trois exemples avec un runtime partagé
@@ -155,12 +173,13 @@ Validation de schémas déléguée explicitement au validateur hôte ; authentif
 - L'attachement direct des opérations dans Chat Lab est disponible pour Codex et les transports API
   compatibles ; les autres CLI utilisent leurs réglages MCP natifs. Les services ACP fichiers/terminal
   nécessitent des callbacks de l'hôte.
-- Les outils MCP passent par stdio ou HTTP JSON loopback authentifié. Les souscriptions persistantes,
-  ressources/prompts et notifications de progression ne sont pas annoncés.
-- Android est reporté. La compatibilité source C++ évolue ; aucun ABI entre compilateurs n'est garanti.
+- Les outils et ressources MCP passent par stdio ou HTTP JSON loopback authentifié. Les
+  abonnements modernes sont optionnels ; prompts et notifications de progression ne sont pas annoncés.
+- Android est validé pour Core et Code Mode embarqué. Les autres modules applicatifs restent
+  propres à l'hôte. La compatibilité source C++ évolue ; aucun ABI entre compilateurs n'est garanti.
 
 Signaler les problèmes reproductibles dans le [suivi des problèmes](https://github.com/MrMybal/CyMCPSDK/issues).
-Aucune release binaire publique n'a été publiée pour cette version ; compiler depuis les sources.
+Les préversions Windows distribuent uniquement l'exemple Chat Lab. Compiler le SDK depuis les sources.
 
 ## Versions précédentes
 

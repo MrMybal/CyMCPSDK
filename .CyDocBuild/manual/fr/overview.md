@@ -4,7 +4,7 @@ title: CyMCPSDK
 description: Ajouter conversations IA et outils applicatifs à une application C++ native.
 section: Commencer
 order: 0
-sourceRevision: 4
+sourceRevision: 5
 previous:
 next: quickstart
 ---
@@ -38,6 +38,7 @@ suivre le parcours [compilation → opérations → droits](doc:integration#buil
 | Cible CMake | Rôle |
 | --- | --- |
 | `CyMCP::Core` | Registre d'opérations, schémas, politiques, annulation et workers bornés |
+| `CyMCP::CodeMode` | Orchestration JavaScript embarquée optionnelle |
 | `CyMCP::Platform` | Processus enfants natifs et arguments structurés |
 | `CyMCP::Http` | Client HTTP(S), streaming et serveur loopback authentifié |
 | `CyMCP::MCP` | Serveur/client d'outils MCP par stdio ou HTTP JSON local |
@@ -54,8 +55,8 @@ applicables. Consulter les [fournisseurs](doc:providers) et les [licences](doc:l
 
 L'exemple Windows utilise Win32/DX11. ChatUI utilise le backend CyUI/ImGui de l'application
 hôte. Linux dispose aussi d’un exemple fenêtré à compiler avec SDL3. Le paquetage macOS
-reste en cours. Sous Android, le transport HTTP demande libcurl compilé avec le NDK et une
-configuration TLS ; l’intégration applicative complète reste reportée. Voir les [prérequis](doc:integration#build).
+reste en cours. Sous Android, Core et Code Mode embarqué sont validés ; les autres modules
+applicatifs restent propres à l'hôte. Voir les [prérequis](doc:integration#build).
 
 ## Lire ce manuel {#navigation}
 

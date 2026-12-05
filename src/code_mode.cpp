@@ -200,6 +200,7 @@ struct Engine {
             checked(JS_EXCEPTION);
     }
     static JSValue bridge(JSContext* ctx, JSValueConst, int argc, JSValueConst* argv) noexcept {
+        CYMCP_INSIGHT_SCOPE("CyMCP.CodeMode/tools.call");
         auto& e = *static_cast<Engine*>(JS_GetContextOpaque(ctx));
         try {
             e.check();
